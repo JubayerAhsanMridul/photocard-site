@@ -4,95 +4,171 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Photo Card Generator</title>
-<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&family=Noto+Serif+Bengali:wght@500;700&family=Baloo+Da+2:wght@500;700&family=Poppins:wght@500;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@500;700&family=Baloo+Da+2:wght@500;700&family=Poppins:wght@500;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f4f5f8;--card:#fff;--ink:#17181c;--mut:#667085;--line:#e3e6ec;--pri:#4f46e5}
-@media(prefers-color-scheme:dark){:root{--bg:#101114;--card:#1a1c21;--ink:#eef0f4;--mut:#9aa1ad;--line:#2b2e36;--pri:#8b84ff}}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:'Hind Siliguri',system-ui,sans-serif}
+:root{--bg:#0b0b12;--panel:#14141d;--panel2:#1a1a26;--line:#262636;--ink:#f4f4f8;--mut:#9a9ab0;--red:#ef2b4a;--red2:#c91e3a}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(900px 500px at 85% -10%,rgba(239,43,74,.14),transparent 60%),var(--bg);color:var(--ink);font-family:'Hind Siliguri',system-ui,sans-serif;min-height:100vh}
+button{font-family:inherit;cursor:pointer;color:inherit}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
 </style>
 </head>
 <body>
 <style>
-.top{display:flex;align-items:center;gap:12px;padding:14px 20px;border-bottom:1px solid var(--line);background:var(--card)}
-.top h1{font-size:19px;margin:0}.top small{color:var(--mut)}.top .sp{flex:1}
-.app{display:grid;grid-template-columns:380px 1fr;gap:18px;padding:18px;max-width:1300px;margin:0 auto}
-@media(max-width:900px){.app{grid-template-columns:1fr}}
-.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:6px 16px 16px;align-self:start}
-.step{padding:14px 0;border-bottom:1px solid var(--line)}.step:last-child{border:0}
-.step h2{font-size:14px;margin:0 0 10px;color:var(--pri);text-transform:uppercase;letter-spacing:.04em}
-label{display:block;font-size:13px;font-weight:600;margin:8px 0 4px;color:var(--mut)}
-input[type=text],textarea,select{width:100%;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:8px 10px;font:inherit;font-size:15px}
-textarea{min-height:64px;resize:vertical}
-input[type=range]{width:100%;accent-color:var(--pri)}
-input[type=file]{font-size:13px;width:100%}
-.tpls{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.tp{border:2px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:8px 4px;font:inherit;font-size:13px;font-weight:600;cursor:pointer}
-.tp.on{border-color:var(--pri);background:color-mix(in srgb,var(--pri) 12%,transparent)}
-.row{display:flex;gap:8px}.row>*{flex:1}
-.colors{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.colors input{width:100%;height:38px;border:1.5px solid var(--line);border-radius:8px;padding:2px;background:var(--bg)}
-.btn{border:0;background:var(--pri);color:#fff;border-radius:10px;padding:11px 16px;font:inherit;font-weight:700;cursor:pointer;width:100%}
-.btn.alt{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
-.stage{display:flex;flex-direction:column;align-items:center;gap:12px;position:sticky;top:10px;align-self:start}
-#cv{width:100%;max-width:640px;aspect-ratio:1;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.18);background:#fff}
-.note{font-size:12.5px;color:var(--mut);text-align:center;max-width:560px}
-#res{display:none;flex-direction:column;align-items:center;gap:6px}#res.on{display:flex}#res img{width:100%;max-width:320px;border-radius:10px}
-.foot{text-align:center;color:var(--mut);font-size:13px;padding:10px 0 30px}
+.top{display:flex;align-items:center;gap:14px;padding:12px 24px;border-bottom:1px solid var(--line);background:rgba(11,11,18,.75);backdrop-filter:blur(10px);position:sticky;top:0;z-index:30}
+.logo{width:40px;height:40px;border-radius:11px;background:linear-gradient(135deg,#ff4d6a,#d11a38);display:grid;place-items:center}
+.logo svg{stroke:#fff;width:22px;height:22px}
+.top h1{font-size:20px;margin:0;font-weight:700}
+.pill{border:1px solid var(--line);background:var(--panel);color:var(--mut);border-radius:10px;padding:6px 12px;font-size:13px}
+.sp{flex:1}
+.saved{display:flex;align-items:center;gap:6px;color:var(--mut);font-size:14px}
+.tbtn{display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--panel2);border-radius:10px;padding:9px 16px;font-size:14px;font-weight:600}
+.tbtn:hover{border-color:#3a3a50}
+.tbtn.red{background:linear-gradient(180deg,#ff4160,#d01c39);border-color:transparent;color:#fff}
+.tbtn.red:hover{filter:brightness(1.08)}
+@media(max-width:700px){.top{padding:10px 12px;gap:8px}.top h1{font-size:16px}.pill,.saved span{display:none}}
 </style>
-<div class="top"><h1>🖼️ Photo Card Generator</h1><small>1080 × 1080</small><div class="sp"></div><button class="btn alt" style="width:auto" id="reset">Reset</button></div>
+<div class="top">
+ <div class="logo"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.6"/><path d="M4 18l5-5 4 4 3-3 4 4"/></svg></div>
+ <h1>Photo Card Generator</h1><span class="pill">1080 × 1080</span>
+ <div class="sp"></div>
+ <div class="saved" id="saved"><svg viewBox="0 0 24 24"><path d="M7 18a4 4 0 010-8 5 5 0 019.6-1A4.5 4.5 0 0117 18z"/></svg><span id="savedT">Saved</span></div>
+ <button class="tbtn" id="reset"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 109-9 9 9 0 00-6.7 3"/><path d="M3 4v5h5"/></svg>Reset</button>
+ <button class="tbtn red" id="dl"><svg viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>Download</button>
+</div>
+
+<style>
+.app{display:grid;grid-template-columns:84px minmax(380px,500px) 1fr;gap:0;max-width:1500px;margin:0 auto;align-items:start}
+@media(max-width:1000px){.app{grid-template-columns:1fr}.rail{display:none!important}}
+.rail{position:sticky;top:66px;display:flex;flex-direction:column;gap:10px;padding:18px 10px;height:calc(100vh - 66px);border-right:1px solid var(--line)}
+.rb{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 4px;border-radius:12px;border:0;background:transparent;color:var(--mut);font-size:12.5px}
+.rb:hover{color:var(--ink)}.rb.on{background:linear-gradient(180deg,#3a2230,#2a1a26);color:#fff;box-shadow:inset 0 0 0 1px #4b2a38}
+.rb svg{width:22px;height:22px}
+.col{padding:18px 18px 40px;display:flex;flex-direction:column;gap:14px;max-height:calc(100vh - 66px);overflow:auto;scrollbar-width:thin;scrollbar-color:#2c2c40 transparent}
+@media(max-width:1000px){.col{max-height:none;overflow:visible}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px}
+.ch{display:flex;gap:12px;align-items:center;margin-bottom:14px}
+.ci{width:38px;height:38px;border-radius:10px;background:var(--panel2);border:1px solid var(--line);display:grid;place-items:center;color:#ddd}
+.ch b{font-size:16.5px;display:block;line-height:1.2}.ch small{color:var(--mut);font-size:13px}
+label{display:block;font-size:13px;color:var(--mut);margin:10px 0 6px}label i{color:var(--red);font-style:normal}
+.in{width:100%;background:#0f0f18;border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:10px 12px;font:inherit;font-size:15px}
+.in:focus{outline:none;border-color:#5a2a3a}
+textarea.in{resize:vertical;min-height:46px}
+.tg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.tb{display:flex;align-items:center;justify-content:center;gap:8px;padding:12px 6px;border-radius:10px;border:1px solid var(--line);background:#101019;font-size:14px;font-weight:500;color:#cfcfe0}
+.tb:hover{border-color:#3d3d55}.tb.on{border-color:var(--red);background:linear-gradient(180deg,#2c1620,#1e1119);color:#fff}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.file{display:flex;align-items:center;gap:12px;background:#0f0f18;border:1px solid var(--line);border-radius:12px;padding:8px}
+.file .th{width:56px;height:44px;border-radius:8px;background:#1b1b28 center/cover;flex:none}
+.file .meta{flex:1;min-width:0}.file b{font-size:14px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.file small{color:var(--mut);font-size:12px}
+.ib{width:36px;height:36px;border-radius:9px;border:1px solid var(--line);background:var(--panel2);display:grid;place-items:center}
+.ib:hover{border-color:#4a4a65}
+.sr{display:flex;align-items:center;gap:12px}
+.sr input[type=range]{flex:1}
+input[type=range]{-webkit-appearance:none;appearance:none;height:5px;border-radius:5px;background:#2a2a3d;outline:none}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;border-radius:50%;background:var(--red);border:2px solid #fff3}
+input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--red);border:0}
+.val{min-width:58px;text-align:center;background:#0f0f18;border:1px solid var(--line);border-radius:8px;padding:5px 6px;font-size:13px}
+.up{display:flex;align-items:center;gap:12px;border:1px dashed #34344a;border-radius:12px;padding:10px;background:#0f0f18}
+.up .ui{width:42px;height:42px;border-radius:10px;background:var(--panel2);display:grid;place-items:center}
+.up b{font-size:14px;display:block}.up small{color:var(--mut);font-size:12px}.up .sp{flex:1}
+.ubtn{display:flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--panel2);border-radius:9px;padding:8px 12px;font-size:13.5px;font-weight:600}
+input[type=file]{display:none}
+.colors{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.colors input{width:100%;height:40px;border:1px solid var(--line);border-radius:9px;background:#0f0f18;padding:3px}
+select.in{appearance:none;background-image:linear-gradient(45deg,transparent 50%,#aaa 50%),linear-gradient(135deg,#aaa 50%,transparent 50%);background-position:calc(100% - 18px) 50%,calc(100% - 13px) 50%;background-size:5px 5px;background-repeat:no-repeat}
+</style>
 <div class="app">
-<div class="panel">
- <div class="step"><h2>1 · Template</h2><div class="tpls" id="tpls"></div></div>
- <div class="step"><h2>2 · Content</h2>
-  <label>Headline</label><textarea id="head">ঢাকায় আজ রেকর্ড ভিড়, যানজটে নাকাল নগরবাসী</textarea>
-  <label>Sub text / body</label><textarea id="sub">বিস্তারিত জানতে আমাদের পেজ ফলো করুন</textarea>
-  <div class="row"><div><label>Source / name</label><input type="text" id="src" value="ডেইলি নিউজ"></div><div><label>Date</label><input type="text" id="date" value="০৩ ডিসেম্বর ২০২৬"></div></div></div>
- <div class="step"><h2>3 · Media</h2>
-  <label>Main image</label><input type="file" id="fMain" accept="image/*">
-  <div class="row"><div><label>Scale</label><input type="range" id="sc" min="0.5" max="3" step="0.01" value="1"></div><div><label>Fit</label><select id="fit"><option>Cover</option><option>Contain</option><option>Fill</option></select></div></div>
-  <label>Position X</label><input type="range" id="px" min="-500" max="500" value="0">
-  <label>Position Y</label><input type="range" id="py" min="-500" max="500" value="0">
-  <label>Logo</label><input type="file" id="fLogo" accept="image/*">
-  <label>Ad / bottom image</label><input type="file" id="fAd" accept="image/*"></div>
- <div class="step"><h2>4 · Style</h2>
-  <label>Font</label><select id="font"><option>Hind Siliguri</option><option>Noto Serif Bengali</option><option>Baloo Da 2</option><option>Poppins</option><option>Playfair Display</option></select>
-  <label>Colors: accent · background · text</label>
-  <div class="colors"><input type="color" id="cA" value="#e11d48"><input type="color" id="cB" value="#0f172a"><input type="color" id="cT" value="#ffffff"></div></div>
- <div class="step"><h2>5 · Output</h2><button class="btn" id="dl">Download Image</button></div>
+ <nav class="rail">
+  <button class="rb on" data-t="sTop"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg>Editor</button>
+  <button class="rb" data-t="sTpl"><svg viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg>Templates</button>
+  <button class="rb" data-t="sMedia"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.6"/><path d="M4 18l5-5 4 4 3-3 4 4"/></svg>Media</button>
+  <button class="rb" data-t="sBrand"><svg viewBox="0 0 24 24"><path d="M3 12V4h8l9 9-8 8z"/><circle cx="7.5" cy="8.5" r="1.3"/></svg>Branding</button>
+ </nav>
+ <div class="col" id="col">
+  <div class="card" id="sTpl"><div class="ch"><div class="ci"><svg viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg></div><div><b>Template</b><small>Choose a design layout for your photo card.</small></div></div>
+   <div class="tg" id="tg"></div></div>
+  <div class="card" id="sTop"><div class="ch"><div class="ci"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg></div><div><b>Content</b><small>Add your text content for the photo card.</small></div></div>
+   <label>Headline <i>*</i></label><textarea class="in" id="head" rows="2">ঢাকায় আজ রেকর্ড ভিড়, যানজটে নাকাল নগরবাসী</textarea>
+   <label>Sub text / body</label><textarea class="in" id="sub" rows="2">বিস্তারিত জানতে আমাদের পেজ ফলো করুন</textarea>
+   <div class="two"><div><label>Source / name</label><input class="in" id="src" value="ডেইলি নিউজ"></div><div><label>Date</label><input class="in" id="date" value="০৩ ডিসেম্বর ২০২৬"></div></div></div>
+  <div class="card" id="sMedia"><div class="ch"><div class="ci"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.6"/><path d="M4 18l5-5 4 4 3-3 4 4"/></svg></div><div><b>Media</b><small>Add and adjust the main image.</small></div></div>
+   <label>Main image</label>
+   <div class="file"><div class="th" id="th"></div><div class="meta"><b id="fn">No image yet</b><small id="fm">Upload a photo to replace the placeholder</small></div>
+    <label class="ib" style="margin:0;display:grid;cursor:pointer" title="Choose image"><svg viewBox="0 0 24 24"><path d="M7 7h12l-3-3M17 17H5l3 3"/></svg><input type="file" id="fMain" accept="image/*"></label>
+    <button class="ib" id="rmMain" title="Remove"><svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg></button></div>
+   <label>Scale</label>
+   <div class="two" style="grid-template-columns:1.4fr 1fr;align-items:end"><div class="sr"><input type="range" id="sc" min="50" max="300" value="100"><span class="val" id="scV">100%</span></div>
+    <div><label style="margin-top:0">Fit</label><select class="in" id="fit"><option>Cover</option><option>Contain</option><option>Fill</option></select></div></div>
+   <label>Position X</label><div class="sr"><input type="range" id="px" min="0" max="100" value="50"><span class="val" id="pxV">50%</span></div>
+   <label>Position Y</label><div class="sr"><input type="range" id="py" min="0" max="100" value="50"><span class="val" id="pyV">50%</span></div></div>
+  <div class="card" id="sBrand"><div class="ch"><div class="ci"><svg viewBox="0 0 24 24"><path d="M3 12V4h8l9 9-8 8z"/><circle cx="7.5" cy="8.5" r="1.3"/></svg></div><div><b>Branding</b><small>Add your logo, ad image and style.</small></div></div>
+   <label>Logo</label><div class="up"><div class="ui"><svg viewBox="0 0 24 24"><path d="M12 16V5M7 9l5-5 5 5M5 20h14"/></svg></div><div><b id="lgN">Upload logo</b><small>PNG, JPG or SVG (max 5 MB)</small></div><div class="sp"></div><label class="ubtn" style="margin:0;cursor:pointer"><svg viewBox="0 0 24 24"><path d="M12 16V5M7 9l5-5 5 5M5 20h14"/></svg>Upload<input type="file" id="fLogo" accept="image/*"></label></div>
+   <label>Ad / bottom image</label><div class="up"><div class="ui"><svg viewBox="0 0 24 24"><rect x="3" y="14" width="18" height="6" rx="2"/><path d="M3 9h18"/></svg></div><div><b id="adN">Upload ad banner</b><small>Shown at the bottom (News)</small></div><div class="sp"></div><label class="ubtn" style="margin:0;cursor:pointer"><svg viewBox="0 0 24 24"><path d="M12 16V5M7 9l5-5 5 5M5 20h14"/></svg>Upload<input type="file" id="fAd" accept="image/*"></label></div>
+   <label>Font</label><select class="in" id="font"><option>Hind Siliguri</option><option>Noto Serif Bengali</option><option>Baloo Da 2</option><option>Poppins</option><option>Playfair Display</option></select>
+   <label>Accent · Background · Text</label><div class="colors"><input type="color" id="cA" value="#ef2b4a"><input type="color" id="cB" value="#0b0b12"><input type="color" id="cT" value="#ffffff"></div></div>
+ </div>
+
+<style>
+.stage{padding:22px 24px 40px;display:flex;flex-direction:column;align-items:center;gap:16px;position:sticky;top:66px}
+@media(max-width:1000px){.stage{position:static;padding:10px 12px 30px}}
+.vp{width:100%;max-width:820px;display:flex;justify-content:center;overflow:auto;padding:4px}
+#cv{border-radius:20px;box-shadow:0 20px 60px rgba(0,0,0,.55),0 0 0 1px #ffffff12;background:#111;display:block;flex:none}
+.zb{display:flex;align-items:center;gap:12px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:8px 12px}
+.zb .z{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:var(--panel2);font-size:20px;line-height:1;display:grid;place-items:center}
+.zb .z:hover{border-color:#4a4a65}.zb span{min-width:52px;text-align:center;font-size:14px}
+.res{position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:60;display:none;align-items:center;justify-content:center;padding:16px}
+.res.on{display:flex}.res .bx{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;max-width:520px;width:100%;text-align:center}
+.res img{width:100%;border-radius:12px}.res p{color:var(--mut);font-size:13.5px;margin:10px 0}
+</style>
+ <div class="stage">
+  <div class="vp" id="vp"><canvas id="cv" width="1080" height="1080"></canvas></div>
+  <div class="zb"><span class="pill" style="border:0;background:var(--panel2)">1080 × 1080</span><button class="z" id="zo" aria-label="Zoom out">−</button><span id="zv">100%</span><button class="z" id="zi" aria-label="Zoom in">+</button><button class="z" id="zf" aria-label="Fit" title="Fit"><svg viewBox="0 0 24 24" style="width:16px;height:16px"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div>
+ </div>
 </div>
-<div class="stage"><canvas id="cv" width="1080" height="1080"></canvas>
-<div id="res"><img id="resImg" alt="card"><div class="note">Download preview-te block hole ei chobi-te long-press / right-click kore save korun.</div></div>
-<div class="note">Live preview · Bangla ar English dutoi cholbe. Ei version-e sob kichu browser-e hoy, kono image server-e jay na.</div></div>
-</div>
-<div class="foot">Demo · Aminul-er photo card generator-er moto workflow</div>
+<div class="res" id="res" onclick="if(event.target===this)this.classList.remove('on')"><div class="bx"><img id="resImg" alt="card"><p>Download sandbox preview-te block hole, ei chobi-te long-press / right-click kore save korun. Nijer site-e Download button direct PNG save kore.</p><button class="tbtn red" style="margin:auto" onclick="document.getElementById('res').classList.remove('on')">Close</button></div></div>
 
 <script>
 const $=i=>document.getElementById(i),cv=$('cv'),c=cv.getContext('2d');
-const T=[{id:'news',n:'News'},{id:'quote',n:'Quote'},{id:'event',n:'Announce'},{id:'bday',n:'Wish'},{id:'promo',n:'Promo'},{id:'split',n:'Split'}];
+const IC={news:'<path d="M5 5h11v14H7a2 2 0 01-2-2zM16 9h3v8a2 2 0 01-2 2M8 9h5M8 13h5"/>',quote:'<path d="M7 17c-2 0-3-1.5-3-3.5S5.500 9 8 8M16 17c-2 0-3-1.500-3-3.500S14.500 9 17 8"/>',event:'<path d="M3 11v3l12 5V6zM15 8c3 .5 4 2 4 4s-1 3.500-4 4"/>',bday:'<rect x="4" y="9" width="16" height="11" rx="2"/><path d="M12 9v11M4 13h16M12 9c-2-4-6-3-4 0M12 9c2-4 6-3 4 0"/>',promo:'<path d="M3 12V4h8l9 9-8 8z"/><circle cx="7.500" cy="8.500" r="1.300"/>',split:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M12 4v16"/>'};
+const T=[['news','News'],['quote','Quote'],['event','Announce'],['bday','Wish'],['promo','Promo'],['split','Split']];
 let tpl='news';const im={main:null,logo:null,ad:null};
-T.forEach(t=>{const b=document.createElement('button');b.className='tp'+(t.id===tpl?' on':'');b.textContent=t.n;b.onclick=()=>{tpl=t.id;document.querySelectorAll('.tp').forEach(x=>x.classList.remove('on'));b.classList.add('on');draw()};$('tpls').appendChild(b)});
-const def={head:$('head').value,sub:$('sub').value,src:$('src').value,date:$('date').value};
-function load(inp,key){$(inp).onchange=e=>{const f=e.target.files[0];if(!f)return;const i=new Image();i.onload=()=>{im[key]=i;draw()};i.src=URL.createObjectURL(f)}}
-load('fMain','main');load('fLogo','logo');load('fAd','ad');
-['head','sub','src','date','sc','px','py','fit','font','cA','cB','cT'].forEach(i=>$(i).addEventListener('input',draw));
-$('font').onchange=async()=>{try{await document.fonts.load('700 40px "'+$('font').value+'"')}catch(e){}draw()};
-// helpers
-function fitImg(img,x,y,w,h){c.save();c.beginPath();c.rect(x,y,w,h);c.clip();const m=$('fit').value,k=+$('sc').value;let dw,dh;
+T.forEach(([id,n])=>{const b=document.createElement('button');b.className='tb'+(id===tpl?' on':'');b.dataset.id=id;b.innerHTML=`<svg viewBox="0 0 24 24">${IC[id]}</svg>${n}`;b.onclick=()=>{tpl=id;document.querySelectorAll('.tb').forEach(x=>x.classList.toggle('on',x.dataset.id===id));draw()};$('tg').appendChild(b)});
+document.querySelectorAll('.rb').forEach(b=>b.onclick=()=>{document.querySelectorAll('.rb').forEach(x=>x.classList.remove('on'));b.classList.add('on');$(b.dataset.t).scrollIntoView({behavior:'smooth',block:'start'})});
+// files
+function readImg(file,cb){const i=new Image();i.onload=()=>cb(i);i.src=URL.createObjectURL(file)}
+$('fMain').onchange=e=>{const f=e.target.files[0];if(!f)return;readImg(f,i=>{im.main=i;$('th').style.backgroundImage=`url(${i.src})`;$('fn').textContent=f.name;$('fm').textContent=i.width+' × '+i.height+' • '+(f.size/1048576).toFixed(1)+' MB';draw()})};
+$('rmMain').onclick=()=>{im.main=null;$('th').style.backgroundImage='';$('fn').textContent='No image yet';$('fm').textContent='Upload a photo to replace the placeholder';$('fMain').value='';draw()};
+$('fLogo').onchange=e=>{const f=e.target.files[0];if(!f)return;readImg(f,i=>{im.logo=i;$('lgN').textContent=f.name;draw()})};
+$('fAd').onchange=e=>{const f=e.target.files[0];if(!f)return;readImg(f,i=>{im.ad=i;$('adN').textContent=f.name;draw()})};
+// zoom
+let zoom=100,fit=true;
+function size(){const vp=$('vp').clientWidth-8;const base=Math.min(vp,760);const s=fit?base:base*zoom/100;cv.style.width=s+'px';cv.style.height=s+'px';$('zv').textContent=(fit?Math.round(base/760*100):zoom)+'%'}
+$('zi').onclick=()=>{fit=false;zoom=Math.min(200,zoom+25);size()};$('zo').onclick=()=>{fit=false;zoom=Math.max(25,zoom-25);size()};$('zf').onclick=()=>{fit=true;zoom=100;size()};
+addEventListener('resize',size);
+// render helpers
+function fitImg(img,x,y,w,h){c.save();c.beginPath();c.rect(x,y,w,h);c.clip();const m=$('fit').value,k=$('sc').value/100;let dw,dh;
  if(m==='Fill'){dw=w*k;dh=h*k}else{const s=(m==='Cover'?Math.max:Math.min)(w/img.width,h/img.height)*k;dw=img.width*s;dh=img.height*s}
- c.drawImage(img,x+(w-dw)/2+ +$('px').value,y+(h-dh)/2+ +$('py').value,dw,dh);c.restore()}
-function placeholder(x,y,w,h){const g=c.createLinearGradient(x,y,x+w,y+h);g.addColorStop(0,'#64748b');g.addColorStop(1,'#cbd5e1');c.fillStyle=g;c.fillRect(x,y,w,h);c.fillStyle='rgba(255,255,255,.55)';c.font='600 38px "Hind Siliguri"';c.textAlign='center';c.fillText('Main image upload korun',x+w/2,y+h/2);c.textAlign='left'}
+ const ox=(($('px').value-50)/50)*(dw/2),oy=(($('py').value-50)/50)*(dh/2);
+ c.drawImage(img,x+(w-dw)/2-ox,y+(h-dh)/2-oy,dw,dh);c.restore()}
+function placeholder(x,y,w,h){const g=c.createLinearGradient(x,y,x+w,y+h);g.addColorStop(0,'#566579');g.addColorStop(.55,'#8a98ab');g.addColorStop(1,'#d9b79a');c.fillStyle=g;c.fillRect(x,y,w,h);c.fillStyle='rgba(255,255,255,.55)';c.font='600 36px "Hind Siliguri"';c.textAlign='center';c.fillText('Main image upload korun',x+w/2,y+h*.4);c.textAlign='left'}
 function photo(x,y,w,h){c.save();if(im.main)fitImg(im.main,x,y,w,h);else placeholder(x,y,w,h);c.restore()}
-function wrap(t,x,y,maxW,lh,maxLines,align){c.textAlign=align||'left';const words=t.split(/\s+/);let line='',lines=[];for(const w of words){const test=line?line+' '+w:w;if(c.measureText(test).width>maxW&&line){lines.push(line);line=w}else line=test}if(line)lines.push(line);lines=lines.slice(0,maxLines);lines.forEach((l,i)=>c.fillText(l,x,y+i*lh));return y+lines.length*lh}
+function wrap(t,x,y,maxW,lh,maxLines,align){c.textAlign=align||'left';const words=(t||'').split(/\s+/);let line='',lines=[];for(const w of words){const test=line?line+' '+w:w;if(c.measureText(test).width>maxW&&line){lines.push(line);line=w}else line=test}if(line)lines.push(line);lines=lines.slice(0,maxLines);lines.forEach((l,i)=>c.fillText(l,x,y+i*lh));return y+lines.length*lh}
 function logo(x,y,h){if(!im.logo)return;const s=h/im.logo.height;c.drawImage(im.logo,x,y,im.logo.width*s,h)}
 function ad(y,h){if(!im.ad)return;c.save();c.fillStyle='#fff';c.fillRect(0,y,1080,h);const s=Math.min(1080/im.ad.width,h/im.ad.height);const w=im.ad.width*s,hh=im.ad.height*s;c.drawImage(im.ad,(1080-w)/2,y+(h-hh)/2,w,hh);c.restore()}
 function fs(px,w){return (w||700)+' '+px+'px "'+$('font').value+'","Hind Siliguri",sans-serif'}
-// templates
+function rr(x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()}
 const R={
-news(A,B,Tc){const adH=im.ad?150:0;photo(0,0,1080,1080-adH);const g=c.createLinearGradient(0,380,0,1080-adH);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,B);c.fillStyle=g;c.fillRect(0,380,1080,700-adH);
- c.fillStyle=A;c.fillRect(60,640-adH,150,10);c.fillStyle=Tc;c.font=fs(68);let y=wrap($('head').value,60,730-adH,960,86,4);
- c.font=fs(34,500);c.globalAlpha=.9;wrap($('sub').value,60,y+8,960,46,2);c.globalAlpha=1;
- c.fillStyle=A;c.fillRect(0,0,1080,16);c.font=fs(30,600);c.fillStyle=Tc;c.fillText($('src').value+'  ·  '+$('date').value,60,1080-adH-34);logo(840,40,90);ad(1080-adH,adH)},
+news(A,B,Tc){const adH=im.ad?150:0,bot=1080-adH;photo(0,0,1080,bot);
+ const g=c.createLinearGradient(0,330,0,bot);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(.55,B+'dd');g.addColorStop(1,B);c.fillStyle=g;c.fillRect(0,330,1080,bot-330);
+ c.save();const gr=c.createLinearGradient(1080,bot,640,bot-220);gr.addColorStop(0,A+'cc');gr.addColorStop(1,A+'00');c.fillStyle=gr;c.beginPath();c.moveTo(1080,bot-230);c.quadraticCurveTo(900,bot-60,640,bot);c.lineTo(1080,bot);c.fill();c.restore();
+ c.fillStyle=A;c.fillRect(0,0,1080,14);c.fillRect(60,bot-420,150,10);
+ c.fillStyle=Tc;c.font=fs(70);let y=wrap($('head').value,60,bot-330,960,88,3);
+ c.font=fs(34,500);c.globalAlpha=.88;wrap($('sub').value,60,y+10,960,46,2);c.globalAlpha=1;
+ c.fillStyle=Tc;c.font=fs(32,600);c.fillText($('src').value,130,bot-52);c.fillRect(60,bot-80,44,36);c.fillStyle=B;c.fillRect(66,bot-72,32,4);c.fillRect(66,bot-62,32,4);c.fillRect(66,bot-52,20,4);
+ const sw=c.measureText($('src').value).width;c.fillStyle='#ffffff55';c.fillRect(130+sw+26,bot-82,3,44);c.fillStyle=Tc;c.font=fs(30,500);c.fillText($('date').value,130+sw+50,bot-52);
+ logo(840,40,90);ad(bot,adH)},
 quote(A,B,Tc){c.fillStyle=B;c.fillRect(0,0,1080,1080);c.save();c.beginPath();c.arc(540,300,190,0,7);c.clip();photo(350,110,380,380);c.restore();c.strokeStyle=A;c.lineWidth=10;c.beginPath();c.arc(540,300,198,0,7);c.stroke();
  c.fillStyle=A;c.font=fs(200);c.textAlign='center';c.fillText('“',540,640);c.fillStyle=Tc;c.font=fs(58);let y=wrap($('head').value,540,690,860,76,4,'center');
  c.font=fs(34,500);c.fillStyle=A;c.fillText('— '+$('src').value,540,Math.min(y+50,990));c.fillStyle=Tc;c.globalAlpha=.7;c.font=fs(28,500);c.fillText($('date').value,540,1040);c.globalAlpha=1;logo(40,40,80);c.textAlign='left'},
@@ -101,16 +177,23 @@ event(A,B,Tc){c.fillStyle=B;c.fillRect(0,0,1080,1080);photo(0,0,1080,620);c.fill
  c.fillStyle=A;c.font=fs(32);c.fillText($('src').value,60,1030);logo(820,950,90)},
 bday(A,B,Tc){c.fillStyle=B;c.fillRect(0,0,1080,1080);for(let i=0;i<90;i++){c.fillStyle=['#ff5d8f','#ffb703','#3a86ff','#06d6a0','#8338ec'][i%5];c.save();c.translate((i*137.5%100)/100*1080,(i*61%100)/100*1080);c.rotate(i);c.fillRect(-14,-7,28,14);c.restore()}
  c.save();c.beginPath();c.arc(540,420,290,0,7);c.clip();c.fillStyle=Tc;c.fillRect(200,100,680,640);photo(250,130,580,580);c.restore();c.lineWidth=18;c.strokeStyle=A;c.beginPath();c.arc(540,420,298,0,7);c.stroke();
- c.fillStyle=Tc;c.font=fs(84);c.textAlign='center';c.fillText($('head').value.split('\n')[0],540,850);c.font=fs(50,600);c.fillStyle=A;c.fillText($('src').value,540,925);c.fillStyle=Tc;c.font=fs(32,500);wrap($('sub').value,540,990,900,42,1,'center');c.textAlign='left';logo(40,40,80)},
+ c.fillStyle=Tc;c.font=fs(84);c.textAlign='center';c.fillText(($('head').value||'').split('\n')[0],540,850);c.font=fs(50,600);c.fillStyle=A;c.fillText($('src').value,540,925);c.fillStyle=Tc;c.font=fs(32,500);wrap($('sub').value,540,990,900,42,1,'center');c.textAlign='left';logo(40,40,80)},
 promo(A,B,Tc){c.fillStyle=B;c.fillRect(0,0,1080,1080);photo(0,0,1080,700);c.fillStyle=A;c.fillRect(0,700,1080,14);c.fillStyle=Tc;c.font=fs(72);let y=wrap($('head').value,60,810,960,90,2);c.font=fs(36,500);wrap($('sub').value,60,y+4,960,48,2);
- c.fillStyle=A;c.beginPath();c.roundRect?c.roundRect(60,950,420,84,42):c.rect(60,950,420,84);c.fill();c.fillStyle='#fff';c.font=fs(36);c.fillText($('src').value,90,1005);c.fillStyle=Tc;c.font=fs(30,500);c.fillText($('date').value,520,1005);logo(840,40,90)},
+ c.fillStyle=A;rr(60,950,420,84,42);c.fill();c.fillStyle='#fff';c.font=fs(36);c.fillText($('src').value,90,1005);c.fillStyle=Tc;c.font=fs(30,500);c.fillText($('date').value,520,1005);logo(840,40,90)},
 split(A,B,Tc){c.fillStyle=B;c.fillRect(0,0,1080,1080);photo(0,0,540,1080);c.fillStyle=A;c.fillRect(540,0,14,1080);c.fillStyle=Tc;c.font=fs(58);let y=wrap($('head').value,590,170,450,76,7);c.font=fs(32,500);c.globalAlpha=.85;wrap($('sub').value,590,y+14,450,44,5);c.globalAlpha=1;
  c.fillStyle=A;c.font=fs(30);c.fillText($('src').value,590,990);c.fillStyle=Tc;c.globalAlpha=.7;c.font=fs(26,500);c.fillText($('date').value,590,1035);c.globalAlpha=1;logo(930,40,80)}
 };
-function draw(){c.clearRect(0,0,1080,1080);R[tpl]($('cA').value,$('cB').value,$('cT').value)}
-$('dl').onclick=()=>{const u=cv.toDataURL('image/png');$('resImg').src=u;$('res').classList.add('on');try{const a=document.createElement('a');a.href=u;a.download='photo-card.png';a.click()}catch(e){}};
-$('reset').onclick=()=>{['head','sub','src','date'].forEach(k=>$(k).value=def[k]);$('sc').value=1;$('px').value=0;$('py').value=0;$('fit').value='Cover';$('cA').value='#e11d48';$('cB').value='#0f172a';$('cT').value='#ffffff';im.main=im.logo=im.ad=null;['fMain','fLogo','fAd'].forEach(i=>$(i).value='');$('res').classList.remove('on');draw()};
-draw();if(document.fonts)document.fonts.ready.then(draw);
+const FIELDS=['head','sub','src','date','sc','px','py','fit','font','cA','cB','cT'];
+function draw(){c.clearRect(0,0,1080,1080);R[tpl]($('cA').value,$('cB').value,$('cT').value);
+ $('scV').textContent=$('sc').value+'%';$('pxV').textContent=$('px').value+'%';$('pyV').textContent=$('py').value+'%';save()}
+let sv=null;function save(){try{const o={tpl};FIELDS.forEach(k=>o[k]=$(k).value);localStorage.setItem('pcg',JSON.stringify(o));$('savedT').textContent='Saved'}catch(e){$('savedT').textContent='Not saved'}}
+function restore(){try{const o=JSON.parse(localStorage.getItem('pcg')||'null');if(!o)return;FIELDS.forEach(k=>{if(o[k]!=null)$(k).value=o[k]});if(o.tpl&&R[o.tpl]){tpl=o.tpl;document.querySelectorAll('.tb').forEach(x=>x.classList.toggle('on',x.dataset.id===tpl))}}catch(e){}}
+const DEF={};FIELDS.forEach(k=>DEF[k]=$(k).value);
+FIELDS.forEach(k=>$(k).addEventListener('input',draw));
+$('font').addEventListener('change',async()=>{try{await document.fonts.load('700 40px "'+$('font').value+'"')}catch(e){}draw()});
+$('reset').onclick=()=>{FIELDS.forEach(k=>$(k).value=DEF[k]);tpl='news';document.querySelectorAll('.tb').forEach(x=>x.classList.toggle('on',x.dataset.id==='news'));im.main=im.logo=im.ad=null;$('rmMain').click();['fLogo','fAd'].forEach(i=>$(i).value='');$('lgN').textContent='Upload logo';$('adN').textContent='Upload ad banner';draw()};
+$('dl').onclick=()=>{const u=cv.toDataURL('image/png');try{const a=document.createElement('a');a.href=u;a.download='photo-card.png';document.body.appendChild(a);a.click();a.remove()}catch(e){}let framed=false;try{framed=window.self!==window.top}catch(e){framed=true}if(framed){$('resImg').src=u;$('res').classList.add('on')}};
+restore();size();draw();if(document.fonts)document.fonts.ready.then(draw);
 </script>
 </body>
 </html>
