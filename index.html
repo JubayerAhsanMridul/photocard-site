@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Photo Card Generator</title>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&family=Noto+Serif+Bengali:wght@500;700&family=Baloo+Da+2:wght@500;700&family=Poppins:wght@500;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f5f8;--card:#fff;--ink:#17181c;--mut:#667085;--line:#e3e6ec;--pri:#4f46e5}
+@media(prefers-color-scheme:dark){:root{--bg:#101114;--card:#1a1c21;--ink:#eef0f4;--mut:#9aa1ad;--line:#2b2e36;--pri:#8b84ff}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:'Hind Siliguri',system-ui,sans-serif}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{display:flex;align-items:center;gap:12px;padding:14px 20px;border-bottom:1px solid var(--line);background:var(--card)}
+.top h1{font-size:19px;margin:0}.top small{color:var(--mut)}.top .sp{flex:1}
+.app{display:grid;grid-template-columns:380px 1fr;gap:18px;padding:18px;max-width:1300px;margin:0 auto}
+@media(max-width:900px){.app{grid-template-columns:1fr}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:6px 16px 16px;align-self:start}
+.step{padding:14px 0;border-bottom:1px solid var(--line)}.step:last-child{border:0}
+.step h2{font-size:14px;margin:0 0 10px;color:var(--pri);text-transform:uppercase;letter-spacing:.04em}
+label{display:block;font-size:13px;font-weight:600;margin:8px 0 4px;color:var(--mut)}
+input[type=text],textarea,select{width:100%;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:8px 10px;font:inherit;font-size:15px}
+textarea{min-height:64px;resize:vertical}
+input[type=range]{width:100%;accent-color:var(--pri)}
+input[type=file]{font-size:13px;width:100%}
+.tpls{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.tp{border:2px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:8px 4px;font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+.tp.on{border-color:var(--pri);background:color-mix(in srgb,var(--pri) 12%,transparent)}
+.row{display:flex;gap:8px}.row>*{flex:1}
+.colors{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.colors input{width:100%;height:38px;border:1.5px solid var(--line);border-radius:8px;padding:2px;background:var(--bg)}
+.btn{border:0;background:var(--pri);color:#fff;border-radius:10px;padding:11px 16px;font:inherit;font-weight:700;cursor:pointer;width:100%}
+.btn.alt{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.stage{display:flex;flex-direction:column;align-items:center;gap:12px;position:sticky;top:10px;align-self:start}
+#cv{width:100%;max-width:640px;aspect-ratio:1;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.18);background:#fff}
+.note{font-size:12.5px;color:var(--mut);text-align:center;max-width:560px}
+#res{display:none;flex-direction:column;align-items:center;gap:6px}#res.on{display:flex}#res img{width:100%;max-width:320px;border-radius:10px}
+.foot{text-align:center;color:var(--mut);font-size:13px;padding:10px 0 30px}
+</style>
+<div class="top"><h1>🖼️ Photo Card Generator</h1><small>1080 × 1080</small><div class="sp"></div><button class="btn alt" style="width:auto" id="reset">Reset</button></div>
+<div class="app">
+<div class="panel">
+ <div class="step"><h2>1 · Template</h2><div class="tpls" id="tpls"></div></div>
+ <div class="step"><h2>2 · Content</h2>
+  <label>Headline</label><textarea id="head">ঢাকায় আজ রেকর্ড ভিড়, যানজটে নাকাল নগরবাসী</textarea>
+  <label>Sub text / body</label><textarea id="sub">বিস্তারিত জানতে আমাদের পেজ ফলো করুন</textarea>
+  <div class="row"><div><label>Source / name</label><input type="text" id="src" value="ডেইলি নিউজ"></div><div><label>Date</label><input type="text" id="date" value="০৩ ডিসেম্বর ২০২৬"></div></div></div>
+ <div class="step"><h2>3 · Media</h2>
+  <label>Main image</label><input type="file" id="fMain" accept="image/*">
+  <div class="row"><div><label>Scale</label><input type="range" id="sc" min="0.5" max="3" step="0.01" value="1"></div><div><label>Fit</label><select id="fit"><option>Cover</option><option>Contain</option><option>Fill</option></select></div></div>
+  <label>Position X</label><input type="range" id="px" min="-500" max="500" value="0">
+  <label>Position Y</label><input type="range" id="py" min="-500" max="500" value="0">
+  <label>Logo</label><input type="file" id="fLogo" accept="image/*">
+  <label>Ad / bottom image</label><input type="file" id="fAd" accept="image/*"></div>
+ <div class="step"><h2>4 · Style</h2>
+  <label>Font</label><select id="font"><option>Hind Siliguri</option><option>Noto Serif Bengali</option><option>Baloo Da 2</option><option>Poppins</option><option>Playfair Display</option></select>
+  <label>Colors: accent · background · text</label>
+  <div class="colors"><input type="color" id="cA" value="#e11d48"><input type="color" id="cB" value="#0f172a"><input type="color" id="cT" value="#ffffff"></div></div>
+ <div class="step"><h2>5 · Output</h2><button class="btn" id="dl">Download Image</button></div>
+</div>
+<div class="stage"><canvas id="cv" width="1080" height="1080"></canvas>
+<div id="res"><img id="resImg" alt="card"><div class="note">Download preview-te block hole ei chobi-te long-press / right-click kore save korun.</div></div>
+<div class="note">Live preview · Bangla ar English dutoi cholbe. Ei version-e sob kichu browser-e hoy, kono image server-e jay na.</div></div>
+</div>
+<div class="foot">Demo · Aminul-er photo card generator-er moto workflow</div>
+
+<script>
+const $=i=>document.getElementById(i),cv=$('cv'),c=cv.getContext('2d');
+const T=[{id:'news',n:'News'},{id:'quote',n:'Quote'},{id:'event',n:'Announce'},{id:'bday',n:'Wish'},{id:'promo',n:'Promo'},{id:'split',n:'Split'}];
+let tpl='news';const im={main:null,logo:null,ad:null};
+T.forEach(t=>{const b=document.createElement('button');b.className='tp'+(t.id===tpl?' on':'');b.textContent=t.n;b.onclick=()=>{tpl=t.id;document.querySelectorAll('.tp').forEach(x=>x.classList.remove('on'));b.classList.add('on');draw()};$('tpls').appendChild(b)});
+const def={head:$('head').value,sub:$('sub').value,src:$('src').value,date:$('date').value};
+function load(inp,key){$(inp).onchange=e=>{const f=e.target.files[0];if(!f)return;const i=new Image();i.onload=()=>{im[key]=i;draw()};i.src=URL.createObjectURL(f)}}
+load('fMain','main');load('fLogo','logo');load('fAd','ad');
+['head','sub','src','date','sc','px','py','fit','font','cA','cB','cT'].forEach(i=>$(i).addEventListener('input',draw));
+$('font').onchange=async()=>{try{await document.fonts.load('700 40px "'+$('font').value+'"')}catch(e){}draw()};
+// helpers
+function fitImg(img,x,y,w,h){c.save();c.beginPath();c.rect(x,y,w,h);c.clip();const m=$('fit').value,k=+$('sc').value;let dw,dh;
+ if(m==='Fill'){dw=w*k;dh=h*k}else{const s=(m==='Cover'?Math.max:Math.min)(w/img.width,h/img.height)*k;dw=img.width*s;dh=img.height*s}
+ c.drawImage(img,x+(w-dw)/2+ +$('px').value,y+(h-dh)/2+ +$('py').value,dw,dh);c.restore()}
+function placeholder(x,y,w,h){const g=c.createLinearGradient(x,y,x+w,y+h);g.addColorStop(0,'#64748b');g.addColorStop(1,'#cbd5e1');c.fillStyle=g;c.fillRect(x,y,w,h);c.fillStyle='rgba(255,255,255,.55)';c.font='600 38px "Hind Siliguri"';c.textAlign='center';c.fillText('Main image upload korun',x+w/2,y+h/2);c.textAlign='left'}
+function photo(x,y,w,h){c.save();if(im.main)fitImg(im.main,x,y,w,h);else placeholder(x,y,w,h);c.restore()}
+function wrap(t,x,y,maxW,lh,maxLines,align){c.textAlign=align||'left';const words=t.split(/\s+/);let line='',lines=[];for(const w of words){const test=line?line+' '+w:w;if(c.measureText(test).width>maxW&&line){lines.push(line);line=w}else line=test}if(line)lines.push(line);lines=lines.slice(0,maxLines);lines.forEach((l,i)=>c.fillText(l,x,y+i*lh));return y+lines.length*lh}
+function logo(x,y,h){if(!im.logo)return;const s=h/im.logo.height;c.drawImage(im.logo,x,y,im.logo.width*s,h)}
+function ad(y,h){if(!im.ad)return;c.save();c.fillStyle='#fff';c.fillRect(0,y,1080,h);const s=Math.min(1080/im.ad.width,h/im.ad.height);const w=im.ad.width*s,hh=im.ad.height*s;c.drawImage(im.ad,(1080-w)/2,y+(h-hh)/2,w,hh);c.restore()}
+function fs(px,w){return (w||700)+' '+px+'px "'+$('font').value+'","Hind Siliguri",sans-serif'}
+// templates
+const R={
+news(A,B,Tc){const adH=im.ad?150:0;photo(0,0,1080,1080-adH);const g=c.createLinearGradient(0,380,0,1080-adH);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,B);c.fillStyle=g;c.fillRect(0,380,1080,700-adH);
+ c.fillStyle=A;c.fillRect(60,640-adH,150,10);c.fillStyle=Tc;c.font=fs(68);let y=wrap($('head').value,60,730-adH,960,86,4);
+ c.font=fs(34,500);c.globalAlpha=.9;wrap($('sub').value,60,y+8,960,46,2);c.globalAlpha=1;
+ c.fillStyle=A;c.fillRect(0,0,1080,16);c.font=fs(30,600);c.fillStyle=Tc;c.fillText($('src').value+'  ·  '+$('date').value,60,1080-adH-34);logo(840,40,90);ad(1080-adH,adH)},
+quote(A,B,Tc){c.fillStyle=B;c.fillRect(0,0,1080,1080);c.save();c.beginPath();c.arc(540,300,190,0,7);c.clip();photo(350,110,380,380);c.restore();c.strokeStyle=A;c.lineWidth=10;c.beginPath();c.arc(540,300,198,0,7);c.stroke();
+ c.fillStyle=A;c.font=fs(200);c.textAlign='center';c.fillText('“',540,640);c.fillStyle=Tc;c.font=fs(58);let y=wrap($('head').value,540,690,860,76,4,'center');
+ c.font=fs(34,500);c.fillStyle=A;c.fillText('— '+$('src').value,540,Math.min(y+50,990));c.fillStyle=Tc;c.globalAlpha=.7;c.font=fs(28,500);c.fillText($('date').value,540,1040);c.globalAlpha=1;logo(40,40,80);c.textAlign='left'},
+event(A,B,Tc){c.fillStyle=B;c.fillRect(0,0,1080,1080);photo(0,0,1080,620);c.fillStyle=A;c.beginPath();c.moveTo(0,560);c.lineTo(1080,500);c.lineTo(1080,640);c.lineTo(0,700);c.fill();
+ c.fillStyle='#fff';c.font=fs(40);c.fillText($('date').value,60,640);c.fillStyle=Tc;c.font=fs(70);let y=wrap($('head').value,60,790,960,88,3);c.font=fs(34,500);c.globalAlpha=.85;wrap($('sub').value,60,y+6,960,46,2);c.globalAlpha=1;
+ c.fillStyle=A;c.font=fs(32);c.fillText($('src').value,60,1030);logo(820,950,90)},
+bday(A,B,Tc){c.fillStyle=B;c.fillRect(0,0,1080,1080);for(let i=0;i<90;i++){c.fillStyle=['#ff5d8f','#ffb703','#3a86ff','#06d6a0','#8338ec'][i%5];c.save();c.translate((i*137.5%100)/100*1080,(i*61%100)/100*1080);c.rotate(i);c.fillRect(-14,-7,28,14);c.restore()}
+ c.save();c.beginPath();c.arc(540,420,290,0,7);c.clip();c.fillStyle=Tc;c.fillRect(200,100,680,640);photo(250,130,580,580);c.restore();c.lineWidth=18;c.strokeStyle=A;c.beginPath();c.arc(540,420,298,0,7);c.stroke();
+ c.fillStyle=Tc;c.font=fs(84);c.textAlign='center';c.fillText($('head').value.split('\n')[0],540,850);c.font=fs(50,600);c.fillStyle=A;c.fillText($('src').value,540,925);c.fillStyle=Tc;c.font=fs(32,500);wrap($('sub').value,540,990,900,42,1,'center');c.textAlign='left';logo(40,40,80)},
+promo(A,B,Tc){c.fillStyle=B;c.fillRect(0,0,1080,1080);photo(0,0,1080,700);c.fillStyle=A;c.fillRect(0,700,1080,14);c.fillStyle=Tc;c.font=fs(72);let y=wrap($('head').value,60,810,960,90,2);c.font=fs(36,500);wrap($('sub').value,60,y+4,960,48,2);
+ c.fillStyle=A;c.beginPath();c.roundRect?c.roundRect(60,950,420,84,42):c.rect(60,950,420,84);c.fill();c.fillStyle='#fff';c.font=fs(36);c.fillText($('src').value,90,1005);c.fillStyle=Tc;c.font=fs(30,500);c.fillText($('date').value,520,1005);logo(840,40,90)},
+split(A,B,Tc){c.fillStyle=B;c.fillRect(0,0,1080,1080);photo(0,0,540,1080);c.fillStyle=A;c.fillRect(540,0,14,1080);c.fillStyle=Tc;c.font=fs(58);let y=wrap($('head').value,590,170,450,76,7);c.font=fs(32,500);c.globalAlpha=.85;wrap($('sub').value,590,y+14,450,44,5);c.globalAlpha=1;
+ c.fillStyle=A;c.font=fs(30);c.fillText($('src').value,590,990);c.fillStyle=Tc;c.globalAlpha=.7;c.font=fs(26,500);c.fillText($('date').value,590,1035);c.globalAlpha=1;logo(930,40,80)}
+};
+function draw(){c.clearRect(0,0,1080,1080);R[tpl]($('cA').value,$('cB').value,$('cT').value)}
+$('dl').onclick=()=>{const u=cv.toDataURL('image/png');$('resImg').src=u;$('res').classList.add('on');try{const a=document.createElement('a');a.href=u;a.download='photo-card.png';a.click()}catch(e){}};
+$('reset').onclick=()=>{['head','sub','src','date'].forEach(k=>$(k).value=def[k]);$('sc').value=1;$('px').value=0;$('py').value=0;$('fit').value='Cover';$('cA').value='#e11d48';$('cB').value='#0f172a';$('cT').value='#ffffff';im.main=im.logo=im.ad=null;['fMain','fLogo','fAd'].forEach(i=>$(i).value='');$('res').classList.remove('on');draw()};
+draw();if(document.fonts)document.fonts.ready.then(draw);
+</script>
+</body>
+</html>
