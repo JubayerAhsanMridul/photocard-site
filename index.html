@@ -75,6 +75,7 @@ gtag('config','G-15C8EHJX6F');
  <h1>Photo Card Studio</h1><span class="pill">1080 × 1080</span>
  <div class="sp"></div>
  <div class="saved" id="saved"><svg viewBox="0 0 24 24"><path d="M7 18a4 4 0 010-8 5 5 0 019.6-1A4.5 4.5 0 0117 18z"/></svg><span id="savedT">Saved</span></div>
+ <div class="lang" id="lang" role="group" aria-label="Language"><button data-l="en" class="on">EN</button><button data-l="bn">বাং</button></div>
  <button class="tbtn" id="reset"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 109-9 9 9 0 00-6.7 3"/><path d="M3 4v5h5"/></svg>Reset</button>
  <button class="tbtn red" id="dl"><svg viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>Download</button>
 </div>
@@ -120,6 +121,13 @@ input[type=file]{display:none}
 .colors input{width:100%;height:40px;border:1px solid var(--line);border-radius:9px;background:#0f0f18;padding:3px}
 select.in{appearance:none;background-image:linear-gradient(45deg,transparent 50%,#aaa 50%),linear-gradient(135deg,#aaa 50%,transparent 50%);background-position:calc(100% - 18px) 50%,calc(100% - 13px) 50%;background-size:5px 5px;background-repeat:no-repeat}
 </style>
+<style>
+.lang{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;flex:none}
+.lang button{background:var(--panel2);color:var(--mut);padding:7px 10px;font-size:13px;font-weight:600;border:0;cursor:pointer}
+.lang button.on{background:linear-gradient(180deg,#ff4160,#d01c39);color:#fff}
+.lang-bn{display:none}body[data-lang=bn] .lang-bn{display:block}body[data-lang=bn] .lang-en{display:none}
+@media(max-width:700px){.top h1{display:none}}
+</style>
 <div class="app">
  <nav class="rail">
   <button class="rb on" data-t="sTop"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg>Editor</button>
@@ -131,11 +139,11 @@ select.in{appearance:none;background-image:linear-gradient(45deg,transparent 50%
   <div class="card" id="sTpl"><div class="ch"><div class="ci"><svg viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg></div><div><b>Template</b><small>Choose a design layout for your photo card.</small></div></div>
    <div class="tg" id="tg"></div></div>
   <div class="card" id="sTop"><div class="ch"><div class="ci"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg></div><div><b>Content</b><small>Add your text content for the photo card.</small></div></div>
-   <label>Headline <i>*</i></label><textarea class="in" id="head" rows="2">ঢাকায় আজ রেকর্ড ভিড়, যানজটে নাকাল নগরবাসী</textarea>
-   <label>Sub text / body</label><textarea class="in" id="sub" rows="2">বিস্তারিত জানতে আমাদের পেজ ফলো করুন</textarea>
-   <div class="two"><div><label>Source / name</label><input class="in" id="src" value="ডেইলি নিউজ"></div><div><label>Date</label><input class="in" id="date" value="০৩ ডিসেম্বর ২০২৬"></div></div></div>
+   <label>Headline <i>*</i></label><textarea class="in" id="head" rows="2">Record crowds in Dhaka today as commuters struggle with gridlock</textarea>
+   <label>Sub text / body</label><textarea class="in" id="sub" rows="2">Follow our page for more details</textarea>
+   <div class="two"><div><label>Source / name</label><input class="in" id="src" value="Daily News"></div><div><label>Date</label><input class="in" id="date" value=""></div></div></div>
   <div class="card" id="sMedia"><div class="ch"><div class="ci"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.6"/><path d="M4 18l5-5 4 4 3-3 4 4"/></svg></div><div><b>Media</b><small>Add and adjust the main image.</small></div></div>
-   <label>Main image <i style="color:#e5173f;font-style:normal">(মূল ছবি এখানে দিন)</i></label>
+   <label>Main image <i style="color:#e5173f;font-style:normal" id="mainHint">(add your main photo here)</i></label>
    <div class="file"><div class="th" id="th"></div><div class="meta"><b id="fn">No image yet</b><small id="fm">Upload a photo to replace the placeholder</small></div>
     <label class="ubtn" style="margin:0;cursor:pointer;background:var(--red,#e5173f);border-color:transparent;color:#fff;white-space:nowrap" title="Choose image"><svg viewBox="0 0 24 24" style="width:16px;height:16px;stroke:#fff;fill:none;stroke-width:2"><path d="M12 16V5M7 9l5-5 5 5M5 20h14"/></svg>Upload photo<input type="file" id="fMain" accept="image/*"></label>
     <button class="ib" id="rmMain" title="Remove"><svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg></button></div>
@@ -145,7 +153,7 @@ select.in{appearance:none;background-image:linear-gradient(45deg,transparent 50%
    <label>Position X</label><div class="sr"><input type="range" id="px" min="0" max="100" value="50"><span class="val" id="pxV">50%</span></div>
    <label>Position Y</label><div class="sr"><input type="range" id="py" min="0" max="100" value="50"><span class="val" id="pyV">50%</span></div></div>
   <div class="card" id="sBrand"><div class="ch"><div class="ci"><svg viewBox="0 0 24 24"><path d="M3 12V4h8l9 9-8 8z"/><circle cx="7.5" cy="8.5" r="1.3"/></svg></div><div><b>Branding</b><small>Add your logo, ad image and style.</small></div></div>
-   <label>Logo</label><div class="up"><div class="ui"><svg viewBox="0 0 24 24"><path d="M12 16V5M7 9l5-5 5 5M5 20h14"/></svg></div><div><b id="lgN">Upload logo</b><small>শুধু ছোট লোগো · PNG, JPG or SVG (max 5 MB)</small></div><div class="sp"></div><label class="ubtn" style="margin:0;cursor:pointer"><svg viewBox="0 0 24 24"><path d="M12 16V5M7 9l5-5 5 5M5 20h14"/></svg>Upload<input type="file" id="fLogo" accept="image/*"></label></div>
+   <label>Logo</label><div class="up"><div class="ui"><svg viewBox="0 0 24 24"><path d="M12 16V5M7 9l5-5 5 5M5 20h14"/></svg></div><div><b id="lgN">Upload logo</b><small id="logoHint">Small logo only · PNG, JPG or SVG (max 5 MB)</small></div><div class="sp"></div><label class="ubtn" style="margin:0;cursor:pointer"><svg viewBox="0 0 24 24"><path d="M12 16V5M7 9l5-5 5 5M5 20h14"/></svg>Upload<input type="file" id="fLogo" accept="image/*"></label></div>
    <label>Ad / bottom image</label><div class="up"><div class="ui"><svg viewBox="0 0 24 24"><rect x="3" y="14" width="18" height="6" rx="2"/><path d="M3 9h18"/></svg></div><div><b id="adN">Upload ad banner</b><small>Shown at the bottom (News)</small></div><div class="sp"></div><label class="ubtn" style="margin:0;cursor:pointer"><svg viewBox="0 0 24 24"><path d="M12 16V5M7 9l5-5 5 5M5 20h14"/></svg>Upload<input type="file" id="fAd" accept="image/*"></label></div>
    <label>Font</label><select class="in" id="font"><option>Hind Siliguri</option><option>Noto Serif Bengali</option><option>Baloo Da 2</option><option>Poppins</option><option>Playfair Display</option></select>
    <label>Accent · Background · Text</label><div class="colors"><input type="color" id="cA" value="#ef2b4a"><input type="color" id="cB" value="#0b0b12"><input type="color" id="cT" value="#ffffff"></div></div>
@@ -181,35 +189,57 @@ select.in{appearance:none;background-image:linear-gradient(45deg,transparent 50%
 .seo footer{margin-top:36px;color:var(--mut);font-size:14px;border-top:1px solid var(--line);padding-top:18px}
 </style>
 <section class="seo" id="about">
- <div class="grid2">
-  <div>
-   <h2>ফ্রি ফটো কার্ড মেকার</h2>
-   <p>Photo Card Studio দিয়ে কয়েক সেকেন্ডে নিউজ কার্ড, কোটস কার্ড, জন্মদিনের শুভেচ্ছা কার্ড ও ইভেন্ট অ্যানাউন্সমেন্ট কার্ড বানান। ছবি আপলোড করুন, বাংলা বা ইংরেজি লেখা দিন, লোগো যোগ করুন, তারপর ১০৮০×১০৮০ PNG ডাউনলোড করে ফেসবুক বা ইনস্টাগ্রামে শেয়ার করুন।</p>
-  </div>
-  <div>
-   <h2>Free Online Photo Card Maker</h2>
-   <p>Create news cards, quote cards, birthday wishes and event announcements in seconds. Upload a photo, add Bangla or English text, place your logo and download a 1080×1080 PNG ready for Facebook and Instagram. Your photo stays in your browser.</p>
-  </div>
+ <div class="lang-en">
+  <h2>Free Online Photo Card Maker</h2>
+  <p>Create news cards, quote cards, birthday wishes and event announcements in seconds. Upload a photo, add Bangla or English text, place your logo and download a 1080×1080 PNG ready for Facebook and Instagram. Your photo stays in your browser.</p>
+  <h2 style="margin-top:34px">How it works</h2>
+  <ol>
+   <li><b>Pick a template</b> – News, Quote, Announce, Wish, Promo or Split.</li>
+   <li><b>Add your text</b> – headline, sub text, source and date.</li>
+   <li><b>Upload your photo</b> – adjust scale and position, add your logo and brand colors.</li>
+   <li><b>Download</b> – save the PNG and share it.</li>
+  </ol>
+  <h2 style="margin-top:34px">Templates</h2>
+  <p><b>News</b> – a news card with headline and source over your photo. <b>Quote</b> – a card for quotes and sayings. <b>Announce</b> – events and announcements. <b>Wish</b> – birthdays and greetings. <b>Promo</b> – offers and promotions. <b>Split</b> – photo and text side by side.</p>
+  <h2 style="margin-top:34px">FAQ</h2>
+  <details><summary>Is Photo Card Studio free?</summary><p>Yes. You can make and download photo cards without creating an account.</p></details>
+  <details><summary>Are my photos uploaded to a server?</summary><p>No. Your photo is processed inside your own browser, so it is not sent to our server.</p></details>
+  <details><summary>What size are the cards?</summary><p>1080 × 1080 pixels, downloaded as PNG. A good fit for Facebook and Instagram posts.</p></details>
+  <details><summary>Does it support Bangla text?</summary><p>Yes. Hind Siliguri, Noto Serif Bengali and Baloo Da 2 are built in.</p></details>
+  <details><summary>Which templates are available?</summary><p>News, Quote, Announce, Wish, Promo and Split. Each one lets you set your own headline, source, date, logo and colors.</p></details>
+  <footer>© 2026 Photo Card Studio · photocardstudio.com<br><small>Privacy: your photos and text stay in your browser and are never sent to our server. We only collect anonymous visit statistics (Google Analytics).</small></footer>
  </div>
- <h2 style="margin-top:34px">How it works / কীভাবে কাজ করে</h2>
- <ol>
-  <li><b>Template বেছে নিন</b> – News, Quote, Announce, Wish, Promo বা Split।</li>
-  <li><b>লেখা দিন</b> – Headline, sub text, source এবং date।</li>
-  <li><b>ছবি আপলোড করুন</b> – Scale ও position ঠিক করুন, লোগো ও ব্র্যান্ড কালার যোগ করুন।</li>
-  <li><b>Download করুন</b> – PNG ফাইল সেভ করে শেয়ার করুন।</li>
- </ol>
- <h2 style="margin-top:34px">Templates</h2>
- <p><b>News</b> – ছবির উপর হেডলাইন ও সোর্সসহ নিউজ কার্ড। <b>Quote</b> – বাণী বা উক্তির কার্ড। <b>Announce</b> – ইভেন্ট ও ঘোষণা। <b>Wish</b> – জন্মদিন ও শুভেচ্ছা। <b>Promo</b> – অফার ও প্রচার। <b>Split</b> – পাশাপাশি ছবি ও লেখা।</p>
- <h2 style="margin-top:34px">FAQ / সাধারণ প্রশ্ন</h2>
- <details><summary>Is Photo Card Studio free? / এটা কি ফ্রি?</summary><p>Yes. You can make and download photo cards without creating an account. হ্যাঁ, অ্যাকাউন্ট ছাড়াই কার্ড বানানো ও ডাউনলোড করা যায়।</p></details>
- <details><summary>Are my photos uploaded to a server? / ছবি কি সার্ভারে যায়?</summary><p>No. Your photo is processed inside your own browser, so it is not sent to our server. না, ছবি আপনার ব্রাউজারেই প্রসেস হয়।</p></details>
- <details><summary>What size are the cards? / কার্ডের সাইজ কত?</summary><p>1080 × 1080 pixels, downloaded as PNG. ফেসবুক ও ইনস্টাগ্রাম পোস্টের জন্য উপযুক্ত।</p></details>
- <details><summary>Does it support Bangla text? / বাংলা লেখা সাপোর্ট করে?</summary><p>Yes. Hind Siliguri, Noto Serif Bengali and Baloo Da 2 are built in. হ্যাঁ, একাধিক বাংলা ফন্ট আছে।</p></details>
- <details><summary>Which templates are available? / কী কী টেমপ্লেট আছে?</summary><p>News, Quote, Announce, Wish, Promo and Split. প্রতিটিতে নিজের হেডলাইন, সোর্স, তারিখ, লোগো ও রঙ দেওয়া যায়।</p></details>
- <footer>© 2026 Photo Card Studio · photocardstudio.com<br><small>Privacy: tomar upload kora chobi/text browser-ei thake, amader server-e jay na. Shudhu anonymous visit stats (Google Analytics) nei.</small></footer>
+ <div class="lang-bn">
+  <h2>ফ্রি ফটো কার্ড মেকার</h2>
+  <p>Photo Card Studio দিয়ে কয়েক সেকেন্ডে নিউজ কার্ড, কোটস কার্ড, জন্মদিনের শুভেচ্ছা কার্ড ও ইভেন্ট অ্যানাউন্সমেন্ট কার্ড বানান। ছবি আপলোড করুন, বাংলা বা ইংরেজি লেখা দিন, লোগো যোগ করুন, তারপর ১০৮০×১০৮০ PNG ডাউনলোড করে ফেসবুক বা ইনস্টাগ্রামে শেয়ার করুন।</p>
+  <h2 style="margin-top:34px">কীভাবে কাজ করে</h2>
+  <ol>
+   <li><b>Template বেছে নিন</b> – News, Quote, Announce, Wish, Promo বা Split।</li>
+   <li><b>লেখা দিন</b> – Headline, sub text, source এবং date।</li>
+   <li><b>ছবি আপলোড করুন</b> – Scale ও position ঠিক করুন, লোগো ও ব্র্যান্ড কালার যোগ করুন।</li>
+   <li><b>Download করুন</b> – PNG ফাইল সেভ করে শেয়ার করুন।</li>
+  </ol>
+  <h2 style="margin-top:34px">টেমপ্লেট</h2>
+  <p><b>News</b> – ছবির উপর হেডলাইন ও সোর্সসহ নিউজ কার্ড। <b>Quote</b> – বাণী বা উক্তির কার্ড। <b>Announce</b> – ইভেন্ট ও ঘোষণা। <b>Wish</b> – জন্মদিন ও শুভেচ্ছা। <b>Promo</b> – অফার ও প্রচার। <b>Split</b> – পাশাপাশি ছবি ও লেখা।</p>
+  <h2 style="margin-top:34px">সাধারণ প্রশ্ন</h2>
+  <details><summary>এটা কি ফ্রি?</summary><p>হ্যাঁ, অ্যাকাউন্ট ছাড়াই কার্ড বানানো ও ডাউনলোড করা যায়।</p></details>
+  <details><summary>ছবি কি সার্ভারে যায়?</summary><p>না, ছবি আপনার ব্রাউজারেই প্রসেস হয়, আমাদের সার্ভারে পাঠানো হয় না।</p></details>
+  <details><summary>কার্ডের সাইজ কত?</summary><p>১০৮০ × ১০৮০ পিক্সেল, PNG হিসেবে ডাউনলোড হয়। ফেসবুক ও ইনস্টাগ্রাম পোস্টের জন্য উপযুক্ত।</p></details>
+  <details><summary>বাংলা লেখা সাপোর্ট করে?</summary><p>হ্যাঁ, Hind Siliguri, Noto Serif Bengali ও Baloo Da 2 ফন্ট বিল্ট-ইন আছে।</p></details>
+  <details><summary>কী কী টেমপ্লেট আছে?</summary><p>News, Quote, Announce, Wish, Promo ও Split। প্রতিটিতে নিজের হেডলাইন, সোর্স, তারিখ, লোগো ও রঙ দেওয়া যায়।</p></details>
+  <footer>© ২০২৬ Photo Card Studio · photocardstudio.com<br><small>প্রাইভেসি: আপনার আপলোড করা ছবি ও লেখা আপনার ব্রাউজারেই থাকে, আমাদের সার্ভারে যায় না। আমরা শুধু নামহীন ভিজিট পরিসংখ্যান (Google Analytics) সংগ্রহ করি।</small></footer>
+ </div>
 </section>
-<div class="res" id="res" onclick="if(event.target===this)this.classList.remove('on')"><div class="bx"><img id="resImg" alt="card"><p>Download sandbox preview-te block hole, ei chobi-te long-press / right-click kore save korun. Nijer site-e Download button direct PNG save kore.</p><button class="tbtn red" style="margin:auto" onclick="document.getElementById('res').classList.remove('on')">Close</button></div></div>
+<div class="res" id="res" onclick="if(event.target===this)this.classList.remove('on')"><div class="bx"><img id="resImg" alt="card"><p id="resP">If downloads are blocked in this preview, long-press or right-click the image to save it. On your own site the Download button saves the PNG directly.</p><button class="tbtn red" style="margin:auto" onclick="document.getElementById('res').classList.remove('on')">Close</button></div></div>
 
+<script>
+const TODAY=(l)=>{try{return new Date().toLocaleDateString(l==='bn'?'bn-BD':'en-GB',{day:'numeric',month:'long',year:'numeric'})}catch(e){return ''}};
+let LANG='en';try{LANG=localStorage.getItem('pcl')==='bn'?'bn':'en'}catch(e){}
+const DEFS={en:{head:'Record crowds in Dhaka today as commuters struggle with gridlock',sub:'Follow our page for more details',src:'Daily News',date:TODAY('en')},bn:{head:'ঢাকায় আজ রেকর্ড ভিড়, যানজটে নাকাল নগরবাসী',sub:'বিস্তারিত জানতে আমাদের পেজ ফলো করুন',src:'ডেইলি নিউজ',date:TODAY('bn')}};
+const OLDDEF={date:['০৩ ডিসেম্বর ২০২৬','০৪ ডিসেম্বর ২০২৬']};
+const TXT={en:{ph1:'Upload your photo',ph2:'(click or tap here)',saved:'Saved',nosave:'Not saved',noimg:'No image yet',noimgS:'Upload a photo to replace the placeholder',upLogo:'Upload logo',upAd:'Upload ad banner',mainHint:'(add your main photo here)',logoHint:'Small logo only · PNG, JPG or SVG (max 5 MB)',resP:'If downloads are blocked in this preview, long-press or right-click the image to save it. On your own site the Download button saves the PNG directly.'},bn:{ph1:'ছবি আপলোড করুন',ph2:'(এখানে ক্লিক বা ট্যাপ করুন)',saved:'সেভ হয়েছে',nosave:'সেভ হয়নি',noimg:'এখনো কোনো ছবি নেই',noimgS:'ছবি আপলোড করে প্লেসহোল্ডার বদলান',upLogo:'লোগো আপলোড',upAd:'বিজ্ঞাপন ব্যানার আপলোড',mainHint:'(মূল ছবি এখানে দিন)',logoHint:'শুধু ছোট লোগো · PNG, JPG বা SVG (সর্বোচ্চ ৫ MB)',resP:'এই প্রিভিউতে ডাউনলোড ব্লক হলে ছবিতে লং-প্রেস বা রাইট-ক্লিক করে সেভ করুন। নিজের সাইটে Download বাটন সরাসরি PNG সেভ করে।'}};
+const t=k=>TXT[LANG][k];let FRESH=true;try{FRESH=!localStorage.getItem('pcg')}catch(e){}
+</script>
 <script>
 const $=i=>document.getElementById(i),cv=$('cv'),c=cv.getContext('2d');
 const IC={news:'<path d="M5 5h11v14H7a2 2 0 01-2-2zM16 9h3v8a2 2 0 01-2 2M8 9h5M8 13h5"/>',quote:'<path d="M7 17c-2 0-3-1.5-3-3.5S5.500 9 8 8M16 17c-2 0-3-1.500-3-3.500S14.500 9 17 8"/>',event:'<path d="M3 11v3l12 5V6zM15 8c3 .5 4 2 4 4s-1 3.500-4 4"/>',bday:'<rect x="4" y="9" width="16" height="11" rx="2"/><path d="M12 9v11M4 13h16M12 9c-2-4-6-3-4 0M12 9c2-4 6-3 4 0"/>',promo:'<path d="M3 12V4h8l9 9-8 8z"/><circle cx="7.500" cy="8.500" r="1.300"/>',split:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M12 4v16"/>'};
@@ -234,7 +264,7 @@ function fitImg(img,x,y,w,h){c.save();c.beginPath();c.rect(x,y,w,h);c.clip();con
  if(m==='Fill'){dw=w*k;dh=h*k}else{const s=(m==='Cover'?Math.max:Math.min)(w/img.width,h/img.height)*k;dw=img.width*s;dh=img.height*s}
  const ox=(($('px').value-50)/50)*(dw/2),oy=(($('py').value-50)/50)*(dh/2);
  c.drawImage(img,x+(w-dw)/2-ox,y+(h-dh)/2-oy,dw,dh);c.restore()}
-function placeholder(x,y,w,h){const g=c.createLinearGradient(x,y,x+w,y+h);g.addColorStop(0,'#566579');g.addColorStop(.55,'#8a98ab');g.addColorStop(1,'#d9b79a');c.fillStyle=g;c.fillRect(x,y,w,h);c.fillStyle='rgba(255,255,255,.85)';c.font='600 40px "Hind Siliguri"';c.textAlign='center';c.fillText('ছবি আপলোড করুন',x+w/2,y+h*.4);c.font='500 26px "Hind Siliguri"';c.fillText('(এখানে ক্লিক বা ট্যাপ করুন)',x+w/2,y+h*.4+46);c.textAlign='left'}
+function placeholder(x,y,w,h){const g=c.createLinearGradient(x,y,x+w,y+h);g.addColorStop(0,'#566579');g.addColorStop(.55,'#8a98ab');g.addColorStop(1,'#d9b79a');c.fillStyle=g;c.fillRect(x,y,w,h);c.fillStyle='rgba(255,255,255,.85)';c.font='600 40px "Hind Siliguri"';c.textAlign='center';c.fillText(t('ph1'),x+w/2,y+h*.4);c.font='500 26px "Hind Siliguri"';c.fillText(t('ph2'),x+w/2,y+h*.4+46);c.textAlign='left'}
 function photo(x,y,w,h){c.save();if(im.main)fitImg(im.main,x,y,w,h);else placeholder(x,y,w,h);c.restore();cv.style.cursor=im.main?'':'pointer'}
 function lay(t,maxW,maxLines){const seg=(window.Intl&&Intl.Segmenter)?new Intl.Segmenter(undefined,{granularity:'grapheme'}):null;const gs=q=>seg?Array.from(seg.segment(q),o=>o.segment):Array.from(q);const M=q=>c.measureText(q).width;let lines=[];(t||'').split('\n').forEach(par=>{let line='';for(const w of par.split(/\s+/).filter(Boolean)){const test=line?line+' '+w:w;if(M(test)<=maxW){line=test;continue}if(line){lines.push(line);line=''}if(M(w)<=maxW){line=w;continue}let part='';for(const g of gs(w)){if(part&&M(part+g)>maxW){lines.push(part);part=g}else part+=g}line=part}lines.push(line)});if(lines.length>maxLines){lines=lines.slice(0,maxLines);let L=lines[maxLines-1];while(L.length>1&&M(L+'…')>maxW)L=L.slice(0,-1);lines[maxLines-1]=L+'…'}return lines}
 function wrap(t,x,y,maxW,lh,maxLines,align){c.textAlign=align||'left';const f0=c.font,m=f0.match(/(\d+(?:\.\d+)?)px/);let lines,k=1;if(m){const base=+m[1],min=base*.5;let px=base;while(true){c.font=f0.replace(m[0],px+'px');lines=lay(t,maxW,Infinity);if(lines.length<=maxLines||px<=min)break;px-=2}k=px/base;if(lines.length>maxLines)lines=lay(t,maxW,maxLines)}else lines=lay(t,maxW,maxLines);const L=lh*k;lines.forEach((l,i)=>c.fillText(l,x,y+i*L));c.font=f0;return y+lines.length*L}
@@ -270,7 +300,7 @@ split(A,B,Tc){c.fillStyle=B;c.fillRect(0,0,1080,1080);photo(0,0,540,1080);c.fill
 const FIELDS=['head','sub','src','date','sc','px','py','fit','font','cA','cB','cT'];
 function draw(){c.clearRect(0,0,1080,1080);R[tpl]($('cA').value,$('cB').value,$('cT').value);
  $('scV').textContent=$('sc').value+'%';$('pxV').textContent=$('px').value+'%';$('pyV').textContent=$('py').value+'%';save()}
-let sv=null;function save(){try{const o={tpl};FIELDS.forEach(k=>o[k]=$(k).value);localStorage.setItem('pcg',JSON.stringify(o));$('savedT').textContent='Saved'}catch(e){$('savedT').textContent='Not saved'}}
+let sv=null;function save(){try{const o={tpl};FIELDS.forEach(k=>o[k]=$(k).value);localStorage.setItem('pcg',JSON.stringify(o));$('savedT').textContent=t('saved')}catch(e){$('savedT').textContent=t('nosave')}}
 function restore(){try{const o=JSON.parse(localStorage.getItem('pcg')||'null');if(!o)return;FIELDS.forEach(k=>{if(o[k]!=null)$(k).value=o[k]});if(o.tpl&&R[o.tpl]){tpl=o.tpl;document.querySelectorAll('.tb').forEach(x=>x.classList.toggle('on',x.dataset.id===tpl))}}catch(e){}}
 const DEF={};FIELDS.forEach(k=>DEF[k]=$(k).value);
 FIELDS.forEach(k=>$(k).addEventListener('input',draw));
@@ -278,6 +308,29 @@ $('font').addEventListener('change',async()=>{try{await document.fonts.load('700
 $('reset').onclick=()=>{FIELDS.forEach(k=>$(k).value=DEF[k]);tpl='news';document.querySelectorAll('.tb').forEach(x=>x.classList.toggle('on',x.dataset.id==='news'));im.main=im.logo=im.ad=null;$('rmMain').click();['fLogo','fAd'].forEach(i=>$(i).value='');$('lgN').textContent='Upload logo';$('adN').textContent='Upload ad banner';draw()};
 $('dl').onclick=()=>{const u=cv.toDataURL('image/png');try{const a=document.createElement('a');a.href=u;a.download='photo-card.png';document.body.appendChild(a);a.click();a.remove()}catch(e){}let framed=false;try{framed=window.self!==window.top}catch(e){framed=true}if(framed){$('resImg').src=u;$('res').classList.add('on')}};
 restore();size();draw();if(document.fonts)document.fonts.ready.then(draw);
+// ---- language switch ----
+const UI_BN={'Reset':'রিসেট','Download':'ডাউনলোড','Editor':'এডিটর','Templates':'টেমপ্লেট','Media':'মিডিয়া','Branding':'ব্র্যান্ডিং','Template':'টেমপ্লেট','Choose a design layout for your photo card.':'আপনার ফটো কার্ডের ডিজাইন বেছে নিন।','News':'নিউজ','Quote':'কোট','Announce':'ঘোষণা','Wish':'শুভেচ্ছা','Promo':'প্রোমো','Split':'স্প্লিট','Content':'কনটেন্ট','Add your text content for the photo card.':'কার্ডের লেখা দিন।','Headline':'শিরোনাম','Sub text / body':'সাব টেক্সট / বিবরণ','Source / name':'সোর্স / নাম','Date':'তারিখ','Add and adjust the main image.':'মূল ছবি যোগ ও ঠিক করুন।','Main image':'মূল ছবি','Upload photo':'ছবি আপলোড','Scale':'স্কেল','Fit':'ফিট','Position X':'অবস্থান X','Position Y':'অবস্থান Y','Add your logo, ad image and style.':'লোগো, বিজ্ঞাপনের ছবি ও স্টাইল যোগ করুন।','Logo':'লোগো','Upload':'আপলোড','Ad / bottom image':'বিজ্ঞাপন / নিচের ছবি','Shown at the bottom (News)':'নিচে দেখাবে (শুধু নিউজ)','Font':'ফন্ট','Accent · Background · Text':'অ্যাকসেন্ট · ব্যাকগ্রাউন্ড · টেক্সট'};
+const NODES=[];
+(function(){const w=document.createTreeWalker(document.querySelector('.top').parentNode,NodeFilter.SHOW_TEXT);const root=[document.querySelector('.top'),document.querySelector('.app')];let n;while(n=w.nextNode()){if(!root.some(r=>r.contains(n)))continue;const p=n.parentNode.nodeName;if(['OPTION','TEXTAREA','SCRIPT','STYLE'].includes(p))continue;if(n.parentNode.closest('.seo'))continue;const k=n.nodeValue.trim();if(UI_BN[k])NODES.push([n,n.nodeValue,k])}})();
+const FK=['head','sub','src','date'];
+function defaultOf(v,k){return [DEFS.en[k],DEFS.bn[k],...(OLDDEF[k]||[])].includes(v)}
+function applyLang(){
+ document.body.dataset.lang=LANG;document.documentElement.lang=LANG==='bn'?'bn':'en';
+ NODES.forEach(([n,orig,k])=>{n.nodeValue=LANG==='bn'?orig.replace(k,UI_BN[k]):orig});
+ FK.forEach(k=>{const el=$(k);if(defaultOf(el.value,k)||(FRESH&&!el.value))el.value=DEFS[LANG][k];DEF[k]=DEFS[LANG][k]});FRESH=false;
+ $('mainHint').textContent=t('mainHint');$('logoHint').textContent=t('logoHint');$('resP').textContent=t('resP');
+ if(!im.main){$('fn').textContent=t('noimg');$('fm').textContent=t('noimgS')}
+ if(!im.logo)$('lgN').textContent=t('upLogo');
+ if(!im.ad)$('adN').textContent=t('upAd');
+ $('savedT').textContent=t('saved');
+ document.querySelectorAll('#lang button').forEach(b=>b.classList.toggle('on',b.dataset.l===LANG));
+ draw();
+}
+document.querySelectorAll('#lang button').forEach(b=>b.onclick=()=>{LANG=b.dataset.l;try{localStorage.setItem('pcl',LANG)}catch(e){}applyLang()});
+{const r0=$('reset').onclick;$('reset').onclick=()=>{r0();applyLang()}}
+{const m0=$('rmMain').onclick;$('rmMain').onclick=()=>{m0();applyLang()}}
+applyLang();
+
 </script>
 </body>
 </html>
