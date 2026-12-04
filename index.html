@@ -220,6 +220,7 @@ document.querySelectorAll('.rb').forEach(b=>b.onclick=()=>{document.querySelecto
 // files
 function readImg(file,cb){const i=new Image();i.onload=()=>cb(i);i.src=URL.createObjectURL(file)}
 $('fMain').onchange=e=>{const f=e.target.files[0];if(!f)return;readImg(f,i=>{im.main=i;$('th').style.backgroundImage=`url(${i.src})`;$('fn').textContent=f.name;$('fm').textContent=i.width+' × '+i.height+' • '+(f.size/1048576).toFixed(1)+' MB';draw()})};
+cv.addEventListener('click',()=>{if(!im.main)$('fMain').click()});
 $('rmMain').onclick=()=>{im.main=null;$('th').style.backgroundImage='';$('fn').textContent='No image yet';$('fm').textContent='Upload a photo to replace the placeholder';$('fMain').value='';draw()};
 $('fLogo').onchange=e=>{const f=e.target.files[0];if(!f)return;readImg(f,i=>{im.logo=i;$('lgN').textContent=f.name;draw()})};
 $('fAd').onchange=e=>{const f=e.target.files[0];if(!f)return;readImg(f,i=>{im.ad=i;$('adN').textContent=f.name;draw()})};
@@ -233,8 +234,8 @@ function fitImg(img,x,y,w,h){c.save();c.beginPath();c.rect(x,y,w,h);c.clip();con
  if(m==='Fill'){dw=w*k;dh=h*k}else{const s=(m==='Cover'?Math.max:Math.min)(w/img.width,h/img.height)*k;dw=img.width*s;dh=img.height*s}
  const ox=(($('px').value-50)/50)*(dw/2),oy=(($('py').value-50)/50)*(dh/2);
  c.drawImage(img,x+(w-dw)/2-ox,y+(h-dh)/2-oy,dw,dh);c.restore()}
-function placeholder(x,y,w,h){const g=c.createLinearGradient(x,y,x+w,y+h);g.addColorStop(0,'#566579');g.addColorStop(.55,'#8a98ab');g.addColorStop(1,'#d9b79a');c.fillStyle=g;c.fillRect(x,y,w,h);c.fillStyle='rgba(255,255,255,.55)';c.font='600 36px "Hind Siliguri"';c.textAlign='center';c.fillText('Main image upload korun',x+w/2,y+h*.4);c.textAlign='left'}
-function photo(x,y,w,h){c.save();if(im.main)fitImg(im.main,x,y,w,h);else placeholder(x,y,w,h);c.restore()}
+function placeholder(x,y,w,h){const g=c.createLinearGradient(x,y,x+w,y+h);g.addColorStop(0,'#566579');g.addColorStop(.55,'#8a98ab');g.addColorStop(1,'#d9b79a');c.fillStyle=g;c.fillRect(x,y,w,h);c.fillStyle='rgba(255,255,255,.85)';c.font='600 40px "Hind Siliguri"';c.textAlign='center';c.fillText('ছবি আপলোড করুন',x+w/2,y+h*.4);c.font='500 26px "Hind Siliguri"';c.fillText('(এখানে ক্লিক বা ট্যাপ করুন)',x+w/2,y+h*.4+46);c.textAlign='left'}
+function photo(x,y,w,h){c.save();if(im.main)fitImg(im.main,x,y,w,h);else placeholder(x,y,w,h);c.restore();cv.style.cursor=im.main?'':'pointer'}
 function lay(t,maxW,maxLines){const seg=(window.Intl&&Intl.Segmenter)?new Intl.Segmenter(undefined,{granularity:'grapheme'}):null;const gs=q=>seg?Array.from(seg.segment(q),o=>o.segment):Array.from(q);const M=q=>c.measureText(q).width;let lines=[];(t||'').split('\n').forEach(par=>{let line='';for(const w of par.split(/\s+/).filter(Boolean)){const test=line?line+' '+w:w;if(M(test)<=maxW){line=test;continue}if(line){lines.push(line);line=''}if(M(w)<=maxW){line=w;continue}let part='';for(const g of gs(w)){if(part&&M(part+g)>maxW){lines.push(part);part=g}else part+=g}line=part}lines.push(line)});if(lines.length>maxLines){lines=lines.slice(0,maxLines);let L=lines[maxLines-1];while(L.length>1&&M(L+'…')>maxW)L=L.slice(0,-1);lines[maxLines-1]=L+'…'}return lines}
 function wrap(t,x,y,maxW,lh,maxLines,align){c.textAlign=align||'left';const lines=lay(t,maxW,maxLines);lines.forEach((l,i)=>c.fillText(l,x,y+i*lh));return y+lines.length*lh}
 function logo(x,y,h){if(!im.logo)return;const s=h/im.logo.height;c.drawImage(im.logo,x,y,im.logo.width*s,h)}
