@@ -2,8 +2,57 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://www.photocardstudio.com/</loc>
-    <lastmod>2026-12-03</lastmod>
-    <changefreq>weekly</changefreq>
+    <lastmod>2026-12-07</lastmod>
     <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://www.photocardstudio.com/about.html</loc>
+    <lastmod>2026-12-07</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.photocardstudio.com/contact.html</loc>
+    <lastmod>2026-12-07</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.photocardstudio.com/privacy.html</loc>
+    <lastmod>2026-12-07</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.photocardstudio.com/terms.html</loc>
+    <lastmod>2026-12-07</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.photocardstudio.com/disclaimer.html</loc>
+    <lastmod>2026-12-07</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.photocardstudio.com/blog/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.photocardstudio.com/blog/how-to-make-a-facebook-news-card.html</loc>
+    <lastmod>2026-12-07</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.photocardstudio.com/blog/best-photo-sizes-for-facebook-instagram-whatsapp.html</loc>
+    <lastmod>2026-12-07</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.photocardstudio.com/blog/headline-writing-tips-for-news-page-cards.html</loc>
+    <lastmod>2026-12-07</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.photocardstudio.com/blog/choosing-bangla-fonts-for-headlines.html</loc>
+    <lastmod>2026-12-07</lastmod>
+    <priority>0.7</priority>
   </url>
 </urlset>

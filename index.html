@@ -139,8 +139,8 @@ select.in{appearance:none;background-image:linear-gradient(45deg,transparent 50%
   <div class="card" id="sTpl"><div class="ch"><div class="ci"><svg viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg></div><div><b>Template</b><small>Choose a design layout for your photo card.</small></div></div>
    <div class="tg" id="tg"></div></div>
   <div class="card" id="sTop"><div class="ch"><div class="ci"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg></div><div><b>Content</b><small>Add your text content for the photo card.</small></div></div>
-   <label>Headline <i>*</i></label><textarea class="in" id="head" rows="2">Record crowds in Dhaka today as commuters struggle with gridlock</textarea>
-   <label>Sub text / body</label><textarea class="in" id="sub" rows="2">Follow our page for more details</textarea>
+   <label>Headline <i>*</i></label><textarea class="in" id="head" rows="2">Your headline goes here</textarea>
+   <label>Sub text / body</label><textarea class="in" id="sub" rows="2">Add a short supporting line</textarea>
    <div class="two"><div><label>Source / name</label><input class="in" id="src" value="Daily News"></div><div><label>Date</label><input class="in" id="date" value=""></div></div></div>
   <div class="card" id="sMedia"><div class="ch"><div class="ci"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.6"/><path d="M4 18l5-5 4 4 3-3 4 4"/></svg></div><div><b>Media</b><small>Add and adjust the main image.</small></div></div>
    <label>Main image <i style="color:#e5173f;font-style:normal" id="mainHint">(add your main photo here)</i></label>
@@ -207,7 +207,7 @@ select.in{appearance:none;background-image:linear-gradient(45deg,transparent 50%
   <details><summary>What size are the cards?</summary><p>1080 × 1080 pixels, downloaded as PNG. A good fit for Facebook and Instagram posts.</p></details>
   <details><summary>Does it support Bangla text?</summary><p>Yes. Hind Siliguri, Noto Serif Bengali and Baloo Da 2 are built in.</p></details>
   <details><summary>Which templates are available?</summary><p>News, Quote, Announce, Wish, Promo and Split. Each one lets you set your own headline, source, date, logo and colors.</p></details>
-  <footer>© 2026 Photo Card Studio · photocardstudio.com<br><small>Privacy: your photos and text stay in your browser and are never sent to our server. We only collect anonymous visit statistics (Google Analytics).</small></footer>
+  <footer>© 2026 Photo Card Studio · photocardstudio.com<br><a href="/about.html" style="color:inherit">About</a> · <a href="/contact.html" style="color:inherit">Contact</a> · <a href="/privacy.html" style="color:inherit">Privacy Policy</a> · <a href="/terms.html" style="color:inherit">Terms</a> · <a href="/disclaimer.html" style="color:inherit">Disclaimer</a> · <a href="/blog/" style="color:inherit">Blog</a><br><small>Privacy: your photos and text stay in your browser and are never sent to our server. We only collect anonymous visit statistics (Google Analytics).</small></footer>
  </div>
  <div class="lang-bn">
   <h2>ফ্রি ফটো কার্ড মেকার</h2>
@@ -227,7 +227,7 @@ select.in{appearance:none;background-image:linear-gradient(45deg,transparent 50%
   <details><summary>কার্ডের সাইজ কত?</summary><p>১০৮০ × ১০৮০ পিক্সেল, PNG হিসেবে ডাউনলোড হয়। ফেসবুক ও ইনস্টাগ্রাম পোস্টের জন্য উপযুক্ত।</p></details>
   <details><summary>বাংলা লেখা সাপোর্ট করে?</summary><p>হ্যাঁ, Hind Siliguri, Noto Serif Bengali ও Baloo Da 2 ফন্ট বিল্ট-ইন আছে।</p></details>
   <details><summary>কী কী টেমপ্লেট আছে?</summary><p>News, Quote, Announce, Wish, Promo ও Split। প্রতিটিতে নিজের হেডলাইন, সোর্স, তারিখ, লোগো ও রঙ দেওয়া যায়।</p></details>
-  <footer>© ২০২৬ Photo Card Studio · photocardstudio.com<br><small>প্রাইভেসি: আপনার আপলোড করা ছবি ও লেখা আপনার ব্রাউজারেই থাকে, আমাদের সার্ভারে যায় না। আমরা শুধু নামহীন ভিজিট পরিসংখ্যান (Google Analytics) সংগ্রহ করি।</small></footer>
+  <footer>© ২০২৬ Photo Card Studio · photocardstudio.com<br><a href="/about.html" style="color:inherit">About</a> · <a href="/contact.html" style="color:inherit">Contact</a> · <a href="/privacy.html" style="color:inherit">Privacy Policy</a> · <a href="/terms.html" style="color:inherit">Terms</a> · <a href="/disclaimer.html" style="color:inherit">Disclaimer</a> · <a href="/blog/" style="color:inherit">Blog</a><br><small>প্রাইভেসি: আপনার আপলোড করা ছবি ও লেখা আপনার ব্রাউজারেই থাকে, আমাদের সার্ভারে যায় না। আমরা শুধু নামহীন ভিজিট পরিসংখ্যান (Google Analytics) সংগ্রহ করি।</small></footer>
  </div>
 </section>
 <div class="res" id="res" onclick="if(event.target===this)this.classList.remove('on')"><div class="bx"><img id="resImg" alt="card"><p id="resP">If downloads are blocked in this preview, long-press or right-click the image to save it. On your own site the Download button saves the PNG directly.</p><button class="tbtn red" style="margin:auto" onclick="document.getElementById('res').classList.remove('on')">Close</button></div></div>
@@ -235,7 +235,7 @@ select.in{appearance:none;background-image:linear-gradient(45deg,transparent 50%
 <script>
 const TODAY=(l)=>{try{return new Date().toLocaleDateString(l==='bn'?'bn-BD':'en-GB',{day:'numeric',month:'long',year:'numeric'})}catch(e){return ''}};
 let LANG='en';try{LANG=localStorage.getItem('pcl')==='bn'?'bn':'en'}catch(e){}
-const DEFS={en:{head:'Record crowds in Dhaka today as commuters struggle with gridlock',sub:'Follow our page for more details',src:'Daily News',date:TODAY('en')},bn:{head:'ঢাকায় আজ রেকর্ড ভিড়, যানজটে নাকাল নগরবাসী',sub:'বিস্তারিত জানতে আমাদের পেজ ফলো করুন',src:'ডেইলি নিউজ',date:TODAY('bn')}};
+const DEFS={en:{head:'Your headline goes here',sub:'Add a short supporting line',src:'Daily News',date:TODAY('en')},bn:{head:'ঢাকায় আজ রেকর্ড ভিড়, যানজটে নাকাল নগরবাসী',sub:'বিস্তারিত জানতে আমাদের পেজ ফলো করুন',src:'ডেইলি নিউজ',date:TODAY('bn')}};
 const OLDDEF={date:['০৩ ডিসেম্বর ২০২৬','০৪ ডিসেম্বর ২০২৬']};
 const TXT={en:{ph1:'Upload your photo',ph2:'(click or tap here)',saved:'Saved',nosave:'Not saved',noimg:'No image yet',noimgS:'Upload a photo to replace the placeholder',upLogo:'Upload logo',upAd:'Upload ad banner',mainHint:'(add your main photo here)',logoHint:'Small logo only · PNG, JPG or SVG (max 5 MB)',resP:'If downloads are blocked in this preview, long-press or right-click the image to save it. On your own site the Download button saves the PNG directly.'},bn:{ph1:'ছবি আপলোড করুন',ph2:'(এখানে ক্লিক বা ট্যাপ করুন)',saved:'সেভ হয়েছে',nosave:'সেভ হয়নি',noimg:'এখনো কোনো ছবি নেই',noimgS:'ছবি আপলোড করে প্লেসহোল্ডার বদলান',upLogo:'লোগো আপলোড',upAd:'বিজ্ঞাপন ব্যানার আপলোড',mainHint:'(মূল ছবি এখানে দিন)',logoHint:'শুধু ছোট লোগো · PNG, JPG বা SVG (সর্বোচ্চ ৫ MB)',resP:'এই প্রিভিউতে ডাউনলোড ব্লক হলে ছবিতে লং-প্রেস বা রাইট-ক্লিক করে সেভ করুন। নিজের সাইটে Download বাটন সরাসরি PNG সেভ করে।'}};
 const t=k=>TXT[LANG][k];let FRESH=true;try{FRESH=!localStorage.getItem('pcg')}catch(e){}
