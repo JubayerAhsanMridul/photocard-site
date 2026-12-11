@@ -76,8 +76,8 @@ gtag('config','G-15C8EHJX6F');
  <div class="sp"></div>
  <div class="saved" id="saved"><svg viewBox="0 0 24 24"><path d="M7 18a4 4 0 010-8 5 5 0 019.6-1A4.5 4.5 0 0117 18z"/></svg><span id="savedT">Saved</span></div>
  <div class="lang" id="lang" role="group" aria-label="Language"><button data-l="en" class="on">EN</button><button data-l="bn">বাং</button></div>
- <button class="tbtn" id="howto"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M10 8.5l6 3.5-6 3.5z"/></svg>How to use</button>
- <button class="tbtn" id="reset"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 109-9 9 9 0 00-6.7 3"/><path d="M3 4v5h5"/></svg>Reset</button>
+ <button class="tbtn" id="howto"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M10 8.5l6 3.5-6 3.5z"/></svg><span class="tl">How to use</span></button>
+ <button class="tbtn" id="reset"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 109-9 9 9 0 00-6.7 3"/><path d="M3 4v5h5"/></svg><span class="tl">Reset</span></button>
  <button class="tbtn red" id="dl"><svg viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>Download</button>
 </div>
 
@@ -170,6 +170,9 @@ select.in{appearance:none;background-image:linear-gradient(45deg,transparent 50%
 .zb{display:flex;align-items:center;gap:12px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:8px 12px}
 .zb .z{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:var(--panel2);font-size:20px;line-height:1;display:grid;place-items:center}
 .zb .z:hover{border-color:#4a4a65}.zb span{min-width:52px;text-align:center;font-size:14px}
+.tbtn{white-space:nowrap;flex:none}.tbtn span{white-space:nowrap}@media(max-width:700px){#howto .tl,#reset .tl{display:none}#howto,#reset{padding:9px 11px}}
+#mini{display:none;position:fixed;right:12px;bottom:14px;z-index:40;width:80px;height:80px;border-radius:12px;border:2px solid #ff4160;box-shadow:0 6px 24px rgba(0,0,0,.6);overflow:hidden;background:#000;cursor:pointer;padding:0}#mini canvas{width:100%;height:100%;display:block}#mini span{position:absolute;left:0;right:0;bottom:0;background:rgba(0,0,0,.65);color:#fff;font-size:10px;font-weight:700;text-align:center;padding:2px 0}
+@media(max-width:1000px){#mini.on{display:block}}
 .vid{position:fixed;inset:0;background:rgba(0,0,0,.8);z-index:70;display:none;align-items:center;justify-content:center;padding:16px}.vid.on{display:flex}.vid .vb{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px;max-width:880px;width:100%}.vid video{width:100%;max-height:72vh;border-radius:10px;background:#000;display:block}.vid .vh{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;font-weight:700}.vid .vh button{border:1px solid var(--line);background:var(--panel2);border-radius:8px;padding:6px 12px;font-size:13px}
 .res{position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:60;display:none;align-items:center;justify-content:center;padding:16px}
 .res.on{display:flex}.res .bx{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;max-width:520px;width:100%;text-align:center}
@@ -232,6 +235,7 @@ select.in{appearance:none;background-image:linear-gradient(45deg,transparent 50%
   <footer>© ২০২৬ Photo Card Studio · photocardstudio.com<br><a href="/about.html" style="color:inherit">About</a> · <a href="/contact.html" style="color:inherit">Contact</a> · <a href="/privacy.html" style="color:inherit">Privacy Policy</a> · <a href="/terms.html" style="color:inherit">Terms</a> · <a href="/disclaimer.html" style="color:inherit">Disclaimer</a> · <a href="/blog/" style="color:inherit">Blog</a><br><small>প্রাইভেসি: আপনার আপলোড করা ছবি ও লেখা আপনার ব্রাউজারেই থাকে, আমাদের সার্ভারে যায় না। আমরা শুধু নামহীন ভিজিট পরিসংখ্যান (Google Analytics) সংগ্রহ করি।</small></footer>
  </div>
 </section>
+<button id="mini" aria-label="Live preview"><canvas id="mc" width="240" height="240"></canvas><span class="mt">Preview</span></button>
 <div class="vid" id="vid" onclick="if(event.target===this)closeHow()"><div class="vb"><div class="vh"><span id="vidT">How to use Photo Card Studio</span><button onclick="closeHow()" aria-label="Close">✕</button></div><video id="vidV" controls playsinline preload="none"></video></div></div>
 <div class="res" id="res" onclick="if(event.target===this)this.classList.remove('on')"><div class="bx"><img id="resImg" alt="card"><p id="resP">If downloads are blocked in this preview, long-press or right-click the image to save it. On your own site the Download button saves the PNG directly.</p><button class="tbtn red" style="margin:auto" onclick="document.getElementById('res').classList.remove('on')">Close</button></div></div>
 
@@ -301,7 +305,9 @@ split(A,B,Tc){c.fillStyle=B;c.fillRect(0,0,1080,1080);photo(0,0,540,1080);c.fill
  c.fillStyle=A;c.font=fs(30);c.fillText($('src').value,590,990);c.fillStyle=Tc;c.globalAlpha=.7;c.font=fs(26,500);c.fillText($('date').value,590,1035);c.globalAlpha=1;logo(930,40,80)}
 };
 const FIELDS=['head','sub','src','date','sc','px','py','fit','font','cA','cB','cT'];
+const mc=$('mc').getContext('2d');
 function draw(){c.clearRect(0,0,1080,1080);R[tpl]($('cA').value,$('cB').value,$('cT').value);
+ try{mc.drawImage(cv,0,0,240,240)}catch(e){}
  $('scV').textContent=$('sc').value+'%';$('pxV').textContent=$('px').value+'%';$('pyV').textContent=$('py').value+'%';save()}
 let sv=null;function save(){try{const o={tpl};FIELDS.forEach(k=>o[k]=$(k).value);localStorage.setItem('pcg',JSON.stringify(o));$('savedT').textContent=t('saved')}catch(e){$('savedT').textContent=t('nosave')}}
 function restore(){try{const o=JSON.parse(localStorage.getItem('pcg')||'null');if(!o)return;FIELDS.forEach(k=>{if(o[k]!=null)$(k).value=o[k]});if(o.tpl&&R[o.tpl]){tpl=o.tpl;document.querySelectorAll('.tb').forEach(x=>x.classList.toggle('on',x.dataset.id===tpl))}}catch(e){}}
@@ -312,13 +318,13 @@ $('reset').onclick=()=>{FIELDS.forEach(k=>$(k).value=DEF[k]);tpl='news';document
 $('dl').onclick=()=>{try{gtag('event','card_download',{template:tpl||'unknown'})}catch(e){}const u=cv.toDataURL('image/png');try{const a=document.createElement('a');a.href=u;a.download='photo-card.png';document.body.appendChild(a);a.click();a.remove()}catch(e){}let framed=false;try{framed=window.self!==window.top}catch(e){framed=true}if(framed){$('resImg').src=u;$('res').classList.add('on')}};
 restore();size();draw();if(document.fonts)document.fonts.ready.then(draw);
 // ---- language switch ----
-const UI_BN={'How to use':'কীভাবে ব্যবহার করবেন','Reset':'রিসেট','Download':'ডাউনলোড','Editor':'এডিটর','Templates':'টেমপ্লেট','Media':'মিডিয়া','Branding':'ব্র্যান্ডিং','Template':'টেমপ্লেট','Choose a design layout for your photo card.':'আপনার ফটো কার্ডের ডিজাইন বেছে নিন।','News':'নিউজ','Quote':'কোট','Announce':'ঘোষণা','Wish':'শুভেচ্ছা','Promo':'প্রোমো','Split':'স্প্লিট','Content':'কনটেন্ট','Add your text content for the photo card.':'কার্ডের লেখা দিন।','Headline':'শিরোনাম','Sub text / body':'সাব টেক্সট / বিবরণ','Source / name':'সোর্স / নাম','Date':'তারিখ','Add and adjust the main image.':'মূল ছবি যোগ ও ঠিক করুন।','Main image':'মূল ছবি','Upload photo':'ছবি আপলোড','Scale':'স্কেল','Fit':'ফিট','Position X':'অবস্থান X','Position Y':'অবস্থান Y','Add your logo, ad image and style.':'লোগো, বিজ্ঞাপনের ছবি ও স্টাইল যোগ করুন।','Logo':'লোগো','Upload':'আপলোড','Ad / bottom image':'বিজ্ঞাপন / নিচের ছবি','Shown at the bottom (News)':'নিচে দেখাবে (শুধু নিউজ)','Font':'ফন্ট','Accent · Background · Text':'অ্যাকসেন্ট · ব্যাকগ্রাউন্ড · টেক্সট'};
+const UI_BN={'Preview':'প্রিভিউ','How to use':'কীভাবে ব্যবহার করবেন','Reset':'রিসেট','Download':'ডাউনলোড','Editor':'এডিটর','Templates':'টেমপ্লেট','Media':'মিডিয়া','Branding':'ব্র্যান্ডিং','Template':'টেমপ্লেট','Choose a design layout for your photo card.':'আপনার ফটো কার্ডের ডিজাইন বেছে নিন।','News':'নিউজ','Quote':'কোট','Announce':'ঘোষণা','Wish':'শুভেচ্ছা','Promo':'প্রোমো','Split':'স্প্লিট','Content':'কনটেন্ট','Add your text content for the photo card.':'কার্ডের লেখা দিন।','Headline':'শিরোনাম','Sub text / body':'সাব টেক্সট / বিবরণ','Source / name':'সোর্স / নাম','Date':'তারিখ','Add and adjust the main image.':'মূল ছবি যোগ ও ঠিক করুন।','Main image':'মূল ছবি','Upload photo':'ছবি আপলোড','Scale':'স্কেল','Fit':'ফিট','Position X':'অবস্থান X','Position Y':'অবস্থান Y','Add your logo, ad image and style.':'লোগো, বিজ্ঞাপনের ছবি ও স্টাইল যোগ করুন।','Logo':'লোগো','Upload':'আপলোড','Ad / bottom image':'বিজ্ঞাপন / নিচের ছবি','Shown at the bottom (News)':'নিচে দেখাবে (শুধু নিউজ)','Font':'ফন্ট','Accent · Background · Text':'অ্যাকসেন্ট · ব্যাকগ্রাউন্ড · টেক্সট'};
 const NODES=[];
 (function(){const w=document.createTreeWalker(document.querySelector('.top').parentNode,NodeFilter.SHOW_TEXT);const root=[document.querySelector('.top'),document.querySelector('.app')];let n;while(n=w.nextNode()){if(!root.some(r=>r.contains(n)))continue;const p=n.parentNode.nodeName;if(['OPTION','TEXTAREA','SCRIPT','STYLE'].includes(p))continue;if(n.parentNode.closest('.seo'))continue;const k=n.nodeValue.trim();if(UI_BN[k])NODES.push([n,n.nodeValue,k])}})();
 const FK=['head','sub','src','date'];
 function defaultOf(v,k){return [DEFS.en[k],DEFS.bn[k],...(OLDDEF[k]||[])].includes(v)}
 function applyLang(){
- document.body.dataset.lang=LANG;document.documentElement.lang=LANG==='bn'?'bn':'en';
+ document.body.dataset.lang=LANG;{const t=document.querySelector('#mini .mt');if(t)t.textContent=LANG==='bn'?'প্রিভিউ':'Preview'}document.documentElement.lang=LANG==='bn'?'bn':'en';
  NODES.forEach(([n,orig,k])=>{n.nodeValue=LANG==='bn'?orig.replace(k,UI_BN[k]):orig});
  FK.forEach(k=>{const el=$(k);if(defaultOf(el.value,k)||(FRESH&&!el.value))el.value=DEFS[LANG][k];DEF[k]=DEFS[LANG][k]});FRESH=false;
  $('mainHint').textContent=t('mainHint');$('logoHint').textContent=t('logoHint');$('resP').textContent=t('resP');
@@ -332,6 +338,9 @@ function applyLang(){
 document.querySelectorAll('#lang button').forEach(b=>b.onclick=()=>{LANG=b.dataset.l;try{localStorage.setItem('pcl',LANG)}catch(e){}applyLang()});
 {const r0=$('reset').onclick;$('reset').onclick=()=>{r0();applyLang()}}
 {const m0=$('rmMain').onclick;$('rmMain').onclick=()=>{m0();applyLang()}}
+// ---- mobile mini preview ----
+{const m=$('mini');m.onclick=()=>$('vp').scrollIntoView({behavior:'smooth',block:'center'});
+if('IntersectionObserver' in window){new IntersectionObserver(es=>{m.classList.toggle('on',!es[0].isIntersecting)},{threshold:.25}).observe($('vp'))}else{m.classList.add('on')}}
 // ---- how-to video ----
 const VID={en:{src:'/videos/tutorial-en.mp4',poster:'/videos/poster-en.jpg',t:'How to use Photo Card Studio'},bn:{src:'/videos/tutorial-bn.mp4',poster:'/videos/poster-bn.jpg',t:'ফটো কার্ড স্টুডিও কীভাবে ব্যবহার করবেন'}};
 function closeHow(){const v=$('vidV');try{v.pause()}catch(e){}$('vid').classList.remove('on')}
